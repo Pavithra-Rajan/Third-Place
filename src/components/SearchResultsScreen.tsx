@@ -158,9 +158,8 @@ export function SearchResultsScreen({
       {/* Results List */}
       {totalShown === 0 ? (
         <div className="rounded-xl border border-dashed border-[#2B2C28]/25 bg-[#2B2C28]/[0.03] px-4 py-8 text-center space-y-2.5">
-          <p className="text-[14px] font-semibold text-[#131515]">No matching results</p>
-          <p className="text-[12.5px] text-[#2B2C28]/70">
-            Try clearing a filter or searching another NYC neighborhood or activity.
+          <p className="text-[13.5px] font-medium text-[#2B2C28]/80">
+            No matching results. Try clearing a filter.
           </p>
           {activeFilterChips.length > 0 && (
             <button

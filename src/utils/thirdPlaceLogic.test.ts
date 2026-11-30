@@ -17,12 +17,24 @@ import {
   getActiveFilterChips,
   getNearestCostSliderIndex,
   getRecommendedItems,
+  inferPreferredResultTab,
   milesToDistanceSliderValue,
   parseCustomCostInput,
   removeFilterChip,
   resolveDistanceSliderChange,
   validateCreateEventForm,
 } from './thirdPlaceLogic';
+
+test('mock data contains 120 total items with a 60:40 split (72 events, 48 places) and unique IDs', () => {
+  assert.equal(INITIAL_EVENTS.length, 72);
+  assert.equal(INITIAL_PLACES.length, 48);
+  assert.equal(INITIAL_EVENTS.length + INITIAL_PLACES.length, 120);
+
+  const uniqueEventIds = new Set(INITIAL_EVENTS.map((e) => e.id));
+  const uniquePlaceIds = new Set(INITIAL_PLACES.map((p) => p.id));
+  assert.equal(uniqueEventIds.size, INITIAL_EVENTS.length);
+  assert.equal(uniquePlaceIds.size, INITIAL_PLACES.length);
+});
 
 test('filterAndSortPlaces applies WiFi, power supply, noise, open till, and distance sorting', () => {
   const filtered = filterAndSortPlaces(INITIAL_PLACES, '', {
@@ -43,6 +55,25 @@ test('filterAndSortPlaces applies WiFi, power supply, noise, open till, and dist
   }
   for (let i = 1; i < filtered.length; i += 1) {
     assert.ok(filtered[i - 1].distanceMiles <= filtered[i].distanceMiles);
+  }
+});
+
+test('filterAndSortPlaces returns multiple WFH cafes with WiFi, power supply, and Light noise', () => {
+  const filtered = filterAndSortPlaces(INITIAL_PLACES, 'WFH friendly cafe', {
+    ...DEFAULT_PLACE_FILTERS,
+    wifiOnly: true,
+    powerSupply: true,
+    laptopFriendly: true,
+    noiseLevel: 'Light',
+    sortBy: 'Distance',
+  });
+
+  assert.ok(filtered.length >= 6);
+  for (const place of filtered) {
+    assert.equal(place.hasWifi, true);
+    assert.equal(place.powerSupply, true);
+    assert.equal(place.laptopFriendly, true);
+    assert.equal(place.noiseLevel, 'Light');
   }
 });
 
@@ -73,6 +104,28 @@ test('filterEvents matches chess voice query to Open Chess, NYPL Friday Night, a
   assert.ok(names.includes('NYPL Friday Night'));
   assert.ok(names.includes('Chess Game Night'));
   assert.equal(results.length, 3);
+});
+
+test('filterEvents and inferPreferredResultTab return matching events for board game cafes and board room queries', () => {
+  const cafePluralResults = filterEvents(INITIAL_EVENTS, 'board game cafes');
+  const cafeSingularResults = filterEvents(INITIAL_EVENTS, 'board game cafe');
+  assert.ok(cafePluralResults.length >= 6);
+  assert.equal(cafePluralResults.length, cafeSingularResults.length);
+  assert.equal(inferPreferredResultTab('board game cafes'), 'events');
+
+  const boardRoomResults = filterEvents(INITIAL_EVENTS, 'board room');
+  const boardRoomCompactResults = filterEvents(INITIAL_EVENTS, 'boardroom');
+  assert.ok(boardRoomResults.length >= 3);
+  assert.equal(boardRoomResults.length, boardRoomCompactResults.length);
+  assert.ok(
+    boardRoomResults.every(
+      (evt) =>
+        evt.name.toLowerCase().includes('board room') ||
+        evt.location.toLowerCase().includes('board room')
+    )
+  );
+  assert.equal(inferPreferredResultTab('board room'), 'events');
+  assert.equal(inferPreferredResultTab('WFH friendly cafe'), 'places');
 });
 
 test('getRecommendedItems surfaces gardening and bonsai events when Gardening interest is saved', () => {

@@ -9,6 +9,7 @@ import { PhoneFrame } from './components/PhoneFrame';
 import { PlaceDetailScreen } from './components/PlaceDetailScreen';
 import { PreferencesModal } from './components/PreferencesModal';
 import { ProfileScreen } from './components/ProfileScreen';
+import { RsvpSuccessModal } from './components/RsvpSuccessModal';
 import { SearchResultsScreen } from './components/SearchResultsScreen';
 import { VoiceSearchOverlay } from './components/VoiceSearchOverlay';
 import {
@@ -48,6 +49,7 @@ export default function App() {
   const [showFilterPanel, setShowFilterPanel] = useState(false);
   const [showPreferencesModal, setShowPreferencesModal] = useState(false);
   const [showVoiceOverlay, setShowVoiceOverlay] = useState(false);
+  const [rsvpCelebrationEventId, setRsvpCelebrationEventId] = useState<string | null>(null);
   const [isRefreshingForYou, setIsRefreshingForYou] = useState(false);
   const refreshTimerRef = useRef<number | null>(null);
 
@@ -124,6 +126,11 @@ export default function App() {
         evt.id === eventId ? { ...evt, rsvpCount: evt.rsvpCount + 1 } : evt
       )
     );
+    setRsvpCelebrationEventId(eventId);
+  }, []);
+
+  const handleCloseRsvpCelebration = useCallback(() => {
+    setRsvpCelebrationEventId(null);
   }, []);
 
   const handleCancelRsvp = useCallback((eventId: string) => {
@@ -187,11 +194,16 @@ export default function App() {
       ? INITIAL_PLACES.find((p) => p.id === route.placeId)
       : undefined;
 
+  const rsvpCelebrationEvent = rsvpCelebrationEventId
+    ? events.find((e) => e.id === rsvpCelebrationEventId) ?? null
+    : null;
+
   const showFloatingCreateButton =
     route.name !== 'create-event' &&
     !showFilterPanel &&
     !showPreferencesModal &&
-    !showVoiceOverlay;
+    !showVoiceOverlay &&
+    !rsvpCelebrationEvent;
 
   return (
     <PhoneFrame isDarkOverlay={showVoiceOverlay}>
@@ -269,7 +281,6 @@ export default function App() {
           }
           onRsvp={handleRsvp}
           onCancelRsvp={handleCancelRsvp}
-          onGoHome={() => setRoute({ name: 'home' })}
         />
       )}
 
@@ -350,6 +361,12 @@ export default function App() {
           onCompleteVoiceSearch={handleCompleteVoiceSearch}
         />
       )}
+
+      {/* Celebratory Auto-Dismissing RSVP Confirmation Modal */}
+      <RsvpSuccessModal
+        event={rsvpCelebrationEvent}
+        onClose={handleCloseRsvpCelebration}
+      />
     </PhoneFrame>
   );
 }

@@ -1,8 +1,6 @@
-import { useState } from 'react';
 import {
   ArrowLeft,
   Calendar,
-  Check,
   Clock,
   MapPin,
   Ticket,
@@ -18,7 +16,6 @@ interface EventDetailScreenProps {
   onBack: () => void;
   onRsvp: (eventId: string) => void;
   onCancelRsvp: (eventId: string) => void;
-  onGoHome: () => void;
 }
 
 export function EventDetailScreen({
@@ -27,14 +24,10 @@ export function EventDetailScreen({
   onBack,
   onRsvp,
   onCancelRsvp,
-  onGoHome,
 }: EventDetailScreenProps) {
-  const [showConfirmModal, setShowConfirmModal] = useState(false);
-
   const handleRsvpClick = () => {
     if (!isAttending) {
       onRsvp(event.id);
-      setShowConfirmModal(true);
     }
   };
 
@@ -170,51 +163,6 @@ export function EventDetailScreen({
           )}
         </div>
       </main>
-
-      {/* RSVP Confirmation Popup */}
-      {showConfirmModal && (
-        <div
-          className="absolute inset-0 z-50 bg-[#131515]/55 flex items-center justify-center p-5"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="rsvp-confirm-title"
-        >
-          <div className="w-full max-w-[320px] rounded-2xl bg-[#FFFAFB] border border-[#2B2C28]/15 p-5 shadow-xl text-center space-y-4">
-            <div className="w-12 h-12 rounded-full bg-[#7DE2D1]/45 text-[#131515] flex items-center justify-center mx-auto">
-              <Check className="w-6 h-6" strokeWidth={2.5} />
-            </div>
-
-            <div className="space-y-1.5">
-              <h2 id="rsvp-confirm-title" className="text-[17px] font-bold text-[#131515]">
-                You&apos;re in!
-              </h2>
-              <p className="text-[13.5px] text-[#2B2C28]/85 leading-relaxed">
-                A confirmation has been sent to your registered email
-              </p>
-            </div>
-
-            <div className="flex flex-col gap-2 pt-1">
-              <button
-                type="button"
-                onClick={() => setShowConfirmModal(false)}
-                className="w-full min-h-[44px] rounded-xl bg-[#339989] hover:bg-[#2B7F71] text-[#FFFAFB] text-[14px] font-semibold transition-colors"
-              >
-                Done
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setShowConfirmModal(false);
-                  onGoHome();
-                }}
-                className="w-full min-h-[40px] rounded-xl border border-[#2B2C28]/20 text-[#131515] text-[13px] font-semibold hover:bg-[#2B2C28]/5 transition-colors"
-              >
-                View in Upcoming
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

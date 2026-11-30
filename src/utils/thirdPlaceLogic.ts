@@ -65,8 +65,9 @@ export function filterAndSortPlaces(
       .join(' ')
       .toLowerCase();
 
+    const compactHaystack = haystack.replace(/\s+/g, '');
     const tokens = trimmed.split(/\s+/).filter(Boolean);
-    return tokens.every((token) => haystack.includes(token));
+    return tokens.every((token) => matchesSearchToken(haystack, compactHaystack, token));
   });
 
   return [...filtered].sort((a, b) => {
@@ -139,6 +140,24 @@ export function removeFilterChip(
   };
 }
 
+function matchesSearchToken(
+  haystack: string,
+  compactHaystack: string,
+  token: string
+): boolean {
+  if (haystack.includes(token)) return true;
+  const singular =
+    token.endsWith('s') && !token.endsWith('ss') && token.length > 3
+      ? token.slice(0, -1)
+      : null;
+  if (singular && haystack.includes(singular)) return true;
+  if (token.length >= 6 && compactHaystack.includes(token)) return true;
+  if (singular && singular.length >= 6 && compactHaystack.includes(singular)) {
+    return true;
+  }
+  return false;
+}
+
 export function filterEvents(events: EventItem[], query: string): EventItem[] {
   const trimmed = query.trim().toLowerCase();
   if (!trimmed) return events;
@@ -161,8 +180,11 @@ export function filterEvents(events: EventItem[], query: string): EventItem[] {
     ]
       .join(' ')
       .toLowerCase();
+    const compactHaystack = haystack.replace(/\s+/g, '');
 
-    return tokensToMatch.every((token) => haystack.includes(token));
+    return tokensToMatch.every((token) =>
+      matchesSearchToken(haystack, compactHaystack, token)
+    );
   });
 }
 
@@ -170,7 +192,23 @@ export function inferPreferredResultTab(query: string): 'all' | 'events' | 'plac
   const q = query.trim().toLowerCase();
   if (!q) return 'all';
   const placeHints = ['cafe', 'coffee', 'wfh', 'study', 'wifi', 'library', 'quiet', 'work', 'bakery'];
-  const eventHints = ['chess', 'event', 'night', 'workshop', 'club', 'gardening', 'bonsai', 'pottery', 'jazz', 'reading', 'sketch'];
+  const eventHints = [
+    'chess',
+    'board game',
+    'board room',
+    'boardroom',
+    'tabletop',
+    'event',
+    'night',
+    'workshop',
+    'club',
+    'gardening',
+    'bonsai',
+    'pottery',
+    'jazz',
+    'reading',
+    'sketch',
+  ];
   if (eventHints.some((hint) => q.includes(hint))) return 'events';
   if (placeHints.some((hint) => q.includes(hint))) return 'places';
   return 'all';

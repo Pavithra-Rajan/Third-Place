@@ -58,3 +58,111 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+@keyframes tp-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tp-modal-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.9);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tp-streamer-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -40px, 0) rotate(var(--r-start, -18deg));
+  }
+  12% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 1;
+    transform: translate3d(var(--drift-x, 14px), 310px, 0) rotate(var(--r-mid, 20deg));
+  }
+  100% {
+    opacity: 0.15;
+    transform: translate3d(calc(var(--drift-x, 14px) * -0.5), 640px, 0) rotate(var(--r-end, -14deg));
+  }
+}
+
+@keyframes tp-confetti-burst {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(0.2) rotate(0deg);
+  }
+  30% {
+    opacity: 1;
+    transform: translate3d(calc(var(--tx, 0px) * 0.72), calc(var(--ty, 0px) * 0.72), 0) scale(1.15)
+      rotate(calc(var(--rot, 90deg) * 0.6));
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0) scale(0.85) rotate(var(--rot, 90deg));
+  }
+}
+
+@keyframes tp-badge-bounce {
+  0% {
+    opacity: 0;
+    transform: scale(0.55) rotate(-14deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.08) rotate(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes tp-progress-shrink {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.tp-animate-fade-in {
+  animation: tp-fade-in 200ms ease-out both;
+}
+
+.tp-animate-modal-pop {
+  animation: tp-modal-pop 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tp-animate-streamer {
+  animation: tp-streamer-fall var(--dur, 2.4s) cubic-bezier(0.22, 0.61, 0.36, 1) var(--delay, 0s)
+    infinite;
+}
+
+.tp-animate-confetti {
+  animation: tp-confetti-burst 1.35s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s) both;
+}
+
+.tp-animate-badge {
+  animation: tp-badge-bounce 420ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+}
+
+.tp-animate-progress {
+  transform-origin: left center;
+  animation: tp-progress-shrink var(--progress-dur, 10000ms) linear both;
+}

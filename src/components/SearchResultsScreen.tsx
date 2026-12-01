@@ -188,7 +188,7 @@ export function SearchResultsScreen({
                       key={event.id}
                       type="button"
                       onClick={() => onSelectEvent(event.id)}
-                      className="w-full text-left flex items-center gap-3 rounded-xl border border-[#2B2C28]/15 bg-[#FFFAFB] p-2.5 shadow-[0_1px_2px_rgba(19,21,21,0.04)] hover:border-[#339989] transition-colors"
+                      className="w-full text-left flex items-center gap-3 rounded-xl border border-[#2B2C28]/15 bg-[#FFFAFB] p-2.5 shadow-[0_3px_10px_rgba(19,21,21,0.10),0_1px_3px_rgba(19,21,21,0.06)] hover:shadow-[0_6px_16px_rgba(19,21,21,0.14),0_2px_4px_rgba(51,153,137,0.12)] hover:border-[#339989] cursor-pointer transition-all focus-visible:outline-2 focus-visible:outline-[#339989]"
                     >
                       <ImagePlaceholder
                         className="w-[76px] h-[76px] rounded-lg shrink-0"
@@ -239,7 +239,7 @@ export function SearchResultsScreen({
                     key={place.id}
                     type="button"
                     onClick={() => onSelectPlace(place.id)}
-                    className="w-full text-left flex items-center gap-3 rounded-xl border border-[#2B2C28]/15 bg-[#FFFAFB] p-2.5 shadow-[0_1px_2px_rgba(19,21,21,0.04)] hover:border-[#339989] transition-colors"
+                    className="w-full text-left flex items-center gap-3 rounded-xl border border-[#2B2C28]/15 bg-[#FFFAFB] p-2.5 shadow-[0_3px_10px_rgba(19,21,21,0.10),0_1px_3px_rgba(19,21,21,0.06)] hover:shadow-[0_6px_16px_rgba(19,21,21,0.14),0_2px_4px_rgba(51,153,137,0.12)] hover:border-[#339989] cursor-pointer transition-all focus-visible:outline-2 focus-visible:outline-[#339989]"
                   >
                     <ImagePlaceholder
                       className="w-[76px] h-[84px] rounded-lg shrink-0"

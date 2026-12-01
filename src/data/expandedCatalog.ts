@@ -16,7 +16,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 12,
     description:
       'Medium-weight Eurogame tables at The Board Room board game cafe featuring Brass, Terraforming Mars, and Dune Imperium. Rules taught before kickoff.',
-    tags: ['Accessible', '18+', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', 'Table Seating'],
     accessible: true,
     topics: ['Board Games', 'Coffee Tasting'],
     imageLabel: 'Event Photo',
@@ -37,7 +37,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 10,
     description:
       'Casual dice-rolling games and quick pop-culture rounds at The Board Room board game cafe. Come solo to join a table or bring a team of four.',
-    tags: ['Accessible', 'Beginner Friendly', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Lively'],
     accessible: true,
     topics: ['Board Games'],
     imageLabel: 'Event Photo',
@@ -58,7 +58,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 10,
     description:
       'Friendly Friday session at Astoria’s community board game cafe with open library access, quick party openers, and dedicated strategy tables.',
-    tags: ['Accessible', 'All Ages', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Lively', 'All Ages'],
     accessible: true,
     topics: ['Board Games'],
     imageLabel: 'Event Photo',
@@ -79,7 +79,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 14,
     description:
       'Sunday afternoon board game cafe gathering with over 500 titles on the shelves, espresso counter service, and welcoming host-led tables.',
-    tags: ['Accessible', 'Beginner Friendly', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', 'All Ages'],
     accessible: true,
     topics: ['Board Games', 'Coffee Tasting'],
     imageLabel: 'Event Photo',
@@ -102,7 +102,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 0,
     description:
       'Monthly literary fiction discussion among the stacks with herbal tea and neighborhood recommendations for winter reading lists.',
-    tags: ['Accessible', '18+', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Quiet', 'Cozy'],
     accessible: true,
     topics: ['Reading', 'Book Club'],
     imageLabel: 'Event Photo',
@@ -123,7 +123,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 0,
     description:
       'Small-group conversation covering two short contemporary essays each week—no full book prep required to join the dialogue.',
-    tags: ['Accessible', 'All Ages', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Quiet'],
     accessible: true,
     topics: ['Reading', 'Book Club'],
     imageLabel: 'Event Photo',
@@ -144,7 +144,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 0,
     description:
       'Bring any novel, memoir, or graphic novel for 60 minutes of uninterrupted group reading followed by optional neighbor chats.',
-    tags: ['Accessible', 'Beginner Friendly', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Quiet', 'Cozy'],
     accessible: true,
     topics: ['Reading', 'Book Club', 'Silent Study'],
     imageLabel: 'Event Photo',
@@ -165,7 +165,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 5,
     description:
       'Lively discussion of modern sci-fi and Afrofuturist novellas with warm spiced cider and paperback swaps afterward.',
-    tags: ['Accessible', '18+', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Lively'],
     accessible: true,
     topics: ['Reading', 'Book Club'],
     imageLabel: 'Event Photo',
@@ -186,7 +186,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 8,
     description:
       'Intimate after-hours bookstore circle exploring New York memoirs, city chronicles, and favorite local essays.',
-    tags: ['18+', 'Indoor'],
+    tags: ['Indoor', 'Cozy', 'Quiet'],
     accessible: false,
     topics: ['Reading', 'Book Club'],
     imageLabel: 'Event Photo',
@@ -207,7 +207,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 0,
     description:
       'Browse small-press zines, trade handmade chapbooks, and swap favorite independent fiction picks with local illustrators.',
-    tags: ['Accessible', 'All Ages', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', 'All Ages'],
     accessible: true,
     topics: ['Reading', 'Book Club', 'Sketching'],
     imageLabel: 'Event Photo',
@@ -230,7 +230,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 12,
     description:
       'Warm neighborhood quartet playing classic hard-bop arrangements and inviting local horns up for the final set.',
-    tags: ['18+', 'Indoor'],
+    tags: ['Indoor', 'Lively', '21+'],
     accessible: false,
     topics: ['Jazz', 'Open Mic'],
     imageLabel: 'Event Photo',
@@ -251,7 +251,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 5,
     description:
       'Supportive five-minute slots for acoustic songwriters, spoken-word poets, and first-time performers in a cozy cafe living room.',
-    tags: ['Accessible', 'All Ages', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', 'All Ages'],
     accessible: true,
     topics: ['Open Mic', 'Coffee Tasting'],
     imageLabel: 'Event Photo',
@@ -272,7 +272,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 15,
     description:
       'Curated hi-fi listening session spinning Blue Note pressings followed by a live upright bass and guitar duo.',
-    tags: ['Accessible', '18+', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Romantic', 'Cozy', '21+'],
     accessible: true,
     topics: ['Jazz'],
     imageLabel: 'Event Photo',
@@ -293,7 +293,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 10,
     description:
       'Unplugged evening of original indie folk and soul songs with sign-up slots at 6:45 PM and warm community applause.',
-    tags: ['18+', 'Indoor'],
+    tags: ['Indoor', 'Lively', '21+'],
     accessible: false,
     topics: ['Open Mic', 'Jazz'],
     imageLabel: 'Event Photo',
@@ -314,7 +314,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 15,
     description:
       'Late-evening jazz and soul standards hosted by a rotating Brooklyn rhythm section. Listeners and players welcome.',
-    tags: ['Accessible', '18+', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Romantic', 'Lively', '21+'],
     accessible: true,
     topics: ['Jazz', 'Open Mic'],
     imageLabel: 'Event Photo',
@@ -335,7 +335,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 8,
     description:
       'Welcoming open mic celebrating neighborhood poets, storytellers, and short comedic essays with free mint tea at intermission.',
-    tags: ['Accessible', '18+', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Lively', '18+'],
     accessible: true,
     topics: ['Open Mic', 'Reading'],
     imageLabel: 'Event Photo',
@@ -358,7 +358,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 0,
     description:
       'Outdoor skyline and bridge sketching walk ending with a warm cocoa throwdown where everyone shares pages.',
-    tags: ['Accessible', 'All Ages', 'Outdoor'],
+    tags: ['Wheelchair Accessible', 'Outdoor', 'Outdoor Seating', 'Quiet', 'Pet Friendly'],
     accessible: true,
     topics: ['Sketching'],
     imageLabel: 'Event Photo',
@@ -379,7 +379,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 10,
     description:
       'Guided ink-and-wash figure studies in a bright loft studio. Basic charcoal pencils and newsprint pads provided.',
-    tags: ['Accessible', 'Beginner Friendly', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Quiet', 'Studio Seating'],
     accessible: true,
     topics: ['Sketching'],
     imageLabel: 'Event Photo',
@@ -400,7 +400,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 12,
     description:
       'Laid-back still-life drawing night over matcha lattes and pastries. Great for solo newcomers looking for creative company.',
-    tags: ['Accessible', '18+', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', '18+'],
     accessible: true,
     topics: ['Sketching', 'Coffee Tasting'],
     imageLabel: 'Event Photo',
@@ -421,7 +421,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 0,
     description:
       'Sketch arches, winter trees, and musicians around Bethesda Fountain using fountain pens, markers, or travel watercolors.',
-    tags: ['Accessible', 'All Ages', 'Outdoor'],
+    tags: ['Wheelchair Accessible', 'Outdoor', 'Outdoor Seating', 'All Ages', 'Pet Friendly'],
     accessible: true,
     topics: ['Sketching'],
     imageLabel: 'Event Photo',
@@ -442,7 +442,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 18,
     description:
       'Beginner-friendly gouache and watercolor postcard workshop with lavender lattes and step-by-step color mixing tips.',
-    tags: ['Accessible', 'Beginner Friendly', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', 'Romantic'],
     accessible: true,
     topics: ['Sketching', 'Coffee Tasting'],
     imageLabel: 'Event Photo',
@@ -463,7 +463,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 8,
     description:
       'Collaborative four-panel comic jam and character design warmup around big communal cafe tables. All skill levels welcome.',
-    tags: ['Accessible', 'All Ages', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', 'Communal Seating', 'All Ages'],
     accessible: true,
     topics: ['Sketching', 'Reading'],
     imageLabel: 'Event Photo',
@@ -486,7 +486,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 0,
     description:
       'Golden-hour into twilight street photography walk through Doyers and Pell Streets. Film, digital, and phone cameras welcome.',
-    tags: ['Accessible', 'All Ages', 'Outdoor'],
+    tags: ['Wheelchair Accessible', 'Outdoor', 'Lively', 'Pet Friendly'],
     accessible: true,
     topics: ['Photography'],
     imageLabel: 'Event Photo',
@@ -507,7 +507,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 5,
     description:
       'Bring recent contact sheets or prints to share over filter coffee, swap film stocks, and chat darkroom tips.',
-    tags: ['Accessible', '18+', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Quiet', 'Pets Not Allowed'],
     accessible: true,
     topics: ['Photography', 'Coffee Tasting'],
     imageLabel: 'Event Photo',
@@ -528,7 +528,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 0,
     description:
       'Sunset architectural and maritime photography stroll past brick warehouses and harbor views, wrapping up at a nearby bakery.',
-    tags: ['Accessible', 'All Ages', 'Outdoor'],
+    tags: ['Wheelchair Accessible', 'Outdoor', 'Outdoor Seating', 'Romantic', 'Pet Friendly'],
     accessible: true,
     topics: ['Photography'],
     imageLabel: 'Event Photo',
@@ -549,7 +549,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 0,
     description:
       'Blue-hour tripod and handheld skyline meetup overlooking Midtown Manhattan with beginner exposure guidance on site.',
-    tags: ['Accessible', 'Beginner Friendly', 'Outdoor'],
+    tags: ['Wheelchair Accessible', 'Outdoor', 'Outdoor Seating', 'Quiet', 'Pet Friendly'],
     accessible: true,
     topics: ['Photography'],
     imageLabel: 'Event Photo',
@@ -570,7 +570,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 0,
     description:
       'Morning walk focusing on symmetry, shadows, and Art Deco facades across Lower Manhattan while streets are quiet.',
-    tags: ['Accessible', 'All Ages', 'Outdoor'],
+    tags: ['Wheelchair Accessible', 'Outdoor', 'Quiet', 'All Ages'],
     accessible: true,
     topics: ['Photography', 'Sketching'],
     imageLabel: 'Event Photo',
@@ -591,7 +591,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 15,
     description:
       'Practice natural-light and window-lit portraits with fellow hobbyists in a sunlit roastery space. Cameras optional.',
-    tags: ['Accessible', '18+', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy'],
     accessible: true,
     topics: ['Photography', 'Coffee Tasting'],
     imageLabel: 'Event Photo',
@@ -614,7 +614,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 15,
     description:
       'Guided side-by-side tasting of four washed Ethiopian and Colombian micro-lots. Learn aroma notes and pour-over ratios.',
-    tags: ['Accessible', 'Beginner Friendly', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Quiet', 'Pets Not Allowed'],
     accessible: true,
     topics: ['Coffee Tasting'],
     imageLabel: 'Event Photo',
@@ -635,7 +635,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 18,
     description:
       'Compare V60, Kalita Wave, and AeroPress brews side by side with seasonal pastries and friendly barista Q&A.',
-    tags: ['Accessible', '18+', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', 'Counter Seating'],
     accessible: true,
     topics: ['Coffee Tasting'],
     imageLabel: 'Event Photo',
@@ -656,7 +656,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 20,
     description:
       'Calm evening gongfu tea session exploring Taiwanese high-mountain oolongs paired with warm pineapple linzer cookies.',
-    tags: ['Accessible', 'All Ages', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Quiet', 'Romantic', 'Pets Not Allowed'],
     accessible: true,
     topics: ['Coffee Tasting', 'Reading'],
     imageLabel: 'Event Photo',
@@ -677,7 +677,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 22,
     description:
       'Hands-on home espresso dial-in and oat milk texturing meetup. Taste three house blends and take home a sample bag.',
-    tags: ['Accessible', 'Beginner Friendly', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', 'Counter Seating'],
     accessible: true,
     topics: ['Coffee Tasting'],
     imageLabel: 'Event Photo',
@@ -698,7 +698,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 12,
     description:
       'Sample Japanese flash-brewed iced filter coffees and spiced winter tonics while meeting fellow coffee hobbyists.',
-    tags: ['Accessible', '18+', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Lively'],
     accessible: true,
     topics: ['Coffee Tasting'],
     imageLabel: 'Event Photo',
@@ -719,7 +719,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 10,
     description:
       'Relaxed afternoon flight of roasted hojicha, cardamom chai, and single-origin decaf with neighbor conversation prompts.',
-    tags: ['Accessible', 'All Ages', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', 'All Ages'],
     accessible: true,
     topics: ['Coffee Tasting'],
     imageLabel: 'Event Photo',
@@ -742,7 +742,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 0,
     description:
       'Cozy afternoon knitting, crochet, and mending circle with pattern troubleshooting and complimentary hot apple cider.',
-    tags: ['Accessible', 'All Ages', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', 'All Ages'],
     accessible: true,
     topics: ['Knitting'],
     imageLabel: 'Event Photo',
@@ -763,7 +763,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 0,
     description:
       'Bring scarves, granny squares, or embroidery hoops for two hours of relaxed crafting and neighborhood catch-ups.',
-    tags: ['Accessible', 'Beginner Friendly', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', 'Pet Friendly'],
     accessible: true,
     topics: ['Knitting', 'Coffee Tasting'],
     imageLabel: 'Event Photo',
@@ -784,7 +784,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 5,
     description:
       'Trade leftover skeins, swap circular needles, and learn basic visible mending techniques over tea and cookies.',
-    tags: ['Accessible', 'All Ages', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Lively', 'All Ages'],
     accessible: true,
     topics: ['Knitting'],
     imageLabel: 'Event Photo',
@@ -805,7 +805,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 10,
     description:
       'Repair worn denim and sweaters with Japanese sashiko stitching and darning mushrooms. Thread and needles provided.',
-    tags: ['Accessible', 'Beginner Friendly', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', '21+'],
     accessible: true,
     topics: ['Knitting'],
     imageLabel: 'Event Photo',
@@ -826,7 +826,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 12,
     description:
       'Guided botanical stitch sampler session for beginners and seasoned needleworkers alike, with linen hoops included.',
-    tags: ['Accessible', 'Beginner Friendly', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', 'Table Seating'],
     accessible: true,
     topics: ['Knitting', 'Sketching'],
     imageLabel: 'Event Photo',
@@ -847,7 +847,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 0,
     description:
       'Casual Friday evening knitting circle on the big wooden tables. Drop in anytime with your current work in progress.',
-    tags: ['Accessible', 'All Ages', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', 'Communal Seating'],
     accessible: true,
     topics: ['Knitting'],
     imageLabel: 'Event Photo',
@@ -870,7 +870,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 0,
     description:
       'Three structured 40-minute quiet focus sprints with quick coffee breaks to share goals and stay accountable.',
-    tags: ['Accessible', '18+', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Quiet', 'Booth Seating'],
     accessible: true,
     topics: ['Silent Study', 'Coffee Tasting'],
     imageLabel: 'Event Photo',
@@ -891,7 +891,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 0,
     description:
       'Quiet afternoon body-doubling session for students, writers, and remote workers tackling deep-focus projects.',
-    tags: ['Accessible', 'All Ages', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Quiet', 'Pets Not Allowed'],
     accessible: true,
     topics: ['Silent Study', 'Reading'],
     imageLabel: 'Event Photo',
@@ -912,7 +912,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 0,
     description:
       'Quiet 75-minute writing sprint for fiction, journaling, or newsletters, followed by an optional 30-minute chat.',
-    tags: ['Accessible', '18+', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Quiet', 'Cozy'],
     accessible: true,
     topics: ['Silent Study', 'Reading'],
     imageLabel: 'Event Photo',
@@ -933,7 +933,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 0,
     description:
       'Low-key coworking afternoon for designers, coders, and indie creators with optional lightning demos at 3:45 PM.',
-    tags: ['Accessible', '18+', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Quiet'],
     accessible: true,
     topics: ['Silent Study', 'Coffee Tasting'],
     imageLabel: 'Event Photo',
@@ -954,7 +954,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 0,
     description:
       'Calm Sunday morning reset session to plan the week, finish reading assignments, or clear your inbox together.',
-    tags: ['Accessible', '18+', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Quiet', 'Cozy'],
     accessible: true,
     topics: ['Silent Study', 'Reading'],
     imageLabel: 'Event Photo',
@@ -977,7 +977,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 0,
     description:
       'Casual conversational French meetup over croissants and cafe au lait. Intermediate learners and native speakers welcome.',
-    tags: ['Accessible', 'Beginner Friendly', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Lively'],
     accessible: true,
     topics: ['Coffee Tasting', 'Reading'],
     imageLabel: 'Event Photo',
@@ -998,7 +998,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 8,
     description:
       'Watch a curated indie short-film program and discuss cinematography and editing over decaf lattes afterward.',
-    tags: ['Accessible', '18+', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', '18+'],
     accessible: true,
     topics: ['Photography', 'Open Mic'],
     imageLabel: 'Event Photo',
@@ -1019,7 +1019,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 0,
     description:
       'Five lively rounds of NYC history, music, and science trivia with free solo-player table matching and gift card prizes.',
-    tags: ['Accessible', '18+', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Lively', '21+'],
     accessible: true,
     topics: ['Board Games'],
     imageLabel: 'Event Photo',
@@ -1040,7 +1040,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 0,
     description:
       'Friendly bilingual Spanish-English conversation hour at the communal tables with rotating topic cards.',
-    tags: ['Accessible', 'Beginner Friendly', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Lively', 'Communal Seating'],
     accessible: true,
     topics: ['Coffee Tasting', 'Book Club'],
     imageLabel: 'Event Photo',
@@ -1061,7 +1061,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 0,
     description:
       'Bring a gently used 500- or 1000-piece jigsaw puzzle to trade and spend the afternoon assembling a group puzzle.',
-    tags: ['Accessible', 'All Ages', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', 'All Ages'],
     accessible: true,
     topics: ['Board Games'],
     imageLabel: 'Event Photo',
@@ -1084,7 +1084,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 40,
     description:
       'Introductory pottery wheel night crafting stoneware bowls and espresso cups. All clay, glaze, and kiln firing included.',
-    tags: ['Accessible', 'Beginner Friendly', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', 'Pets Not Allowed'],
     accessible: true,
     topics: ['Pottery'],
     imageLabel: 'Event Photo',
@@ -1105,7 +1105,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 35,
     description:
       'Paint and glaze pre-thrown ceramic mugs and matcha bowls with underglaze brushes in a warm studio atmosphere.',
-    tags: ['Accessible', '18+', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Romantic', '18+', 'Pets Not Allowed'],
     accessible: true,
     topics: ['Pottery'],
     imageLabel: 'Event Photo',
@@ -1126,7 +1126,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 38,
     description:
       'Build a low-maintenance closed glass moss terrarium for your desk using activated charcoal, river stones, and ferns.',
-    tags: ['Accessible', 'Beginner Friendly', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy'],
     accessible: true,
     topics: ['Gardening', 'Bonsai'],
     imageLabel: 'Event Photo',
@@ -1147,7 +1147,7 @@ export const EXPANDED_EVENTS: EventItem[] = [
     priceNumeric: 15,
     description:
       'Guided winter botanical identification walk along coastal trails followed by herbal tea in the historic carriage house.',
-    tags: ['Accessible', 'All Ages', 'Outdoor'],
+    tags: ['Wheelchair Accessible', 'Outdoor', 'Outdoor Seating', 'Quiet', 'Pet Friendly'],
     accessible: true,
     topics: ['Gardening', 'Photography'],
     imageLabel: 'Event Photo',
@@ -1174,6 +1174,7 @@ export const EXPANDED_PLACES: PlaceItem[] = [
     priceTag: '~$9',
     priceNumeric: 9,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', 'Communal Seating'],
     topics: ['Coffee Tasting', 'Silent Study'],
     description:
       'Roomy neighborhood cafe with long wood tables, wall outlets, and reliably smooth house-roasted drip coffee.',
@@ -1197,6 +1198,7 @@ export const EXPANDED_PLACES: PlaceItem[] = [
     priceTag: '~$10',
     priceNumeric: 10,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Quiet', 'Desk Seating', 'Pets Not Allowed'],
     topics: ['Reading', 'Book Club', 'Silent Study'],
     description:
       'Literary sanctuary with quiet study nooks, power outlets at reading tables, and an espresso-and-tea counter.',
@@ -1220,6 +1222,7 @@ export const EXPANDED_PLACES: PlaceItem[] = [
     priceTag: '~$8',
     priceNumeric: 8,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', 'All Ages'],
     topics: ['Reading', 'Book Club', 'Coffee Tasting'],
     description:
       'Two-story mahogany bookstore and cafe with balconies, cozy tables, and warm community energy.',
@@ -1243,6 +1246,7 @@ export const EXPANDED_PLACES: PlaceItem[] = [
     priceTag: '~$9',
     priceNumeric: 9,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', 'Pet Friendly'],
     topics: ['Silent Study', 'Coffee Tasting', 'Reading'],
     description:
       'Warm Scandinavian-style living-room cafe with soft benches, power outlets, fast WiFi, and gentle indie playlists.',
@@ -1266,6 +1270,7 @@ export const EXPANDED_PLACES: PlaceItem[] = [
     priceTag: '~$12',
     priceNumeric: 12,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', 'Pet Friendly'],
     topics: ['Silent Study', 'Coffee Tasting', 'Knitting'],
     description:
       'Relaxed neighborhood third place with a leafy back room, solid WiFi, wall outlets, and savory daytime bites.',
@@ -1289,6 +1294,7 @@ export const EXPANDED_PLACES: PlaceItem[] = [
     priceTag: 'Free',
     priceNumeric: 0,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor & Outdoor', 'Quiet', 'Pets Not Allowed'],
     topics: ['Silent Study', 'Reading', 'Book Club'],
     description:
       'Modern multi-floor public library featuring desk power strips, quiet study rooms, and a public rooftop terrace.',
@@ -1312,6 +1318,7 @@ export const EXPANDED_PLACES: PlaceItem[] = [
     priceTag: '~$8',
     priceNumeric: 8,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Quiet'],
     topics: ['Coffee Tasting', 'Silent Study'],
     description:
       'Minimalist Queens specialty roaster with bright window counters, under-bar outlets, and calm weekday focus.',
@@ -1335,6 +1342,7 @@ export const EXPANDED_PLACES: PlaceItem[] = [
     priceTag: '~$8',
     priceNumeric: 8,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Outdoor', 'Outdoor Seating', 'Cozy', 'Pet Friendly'],
     topics: ['Coffee Tasting', 'Reading'],
     description:
       'Wood-fired specialty coffee roastery with shaded sidewalk seating and friendly neighborhood regulars.',
@@ -1358,6 +1366,7 @@ export const EXPANDED_PLACES: PlaceItem[] = [
     priceTag: '~$10',
     priceNumeric: 10,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', 'Booth Seating'],
     topics: ['Coffee Tasting', 'Silent Study', 'Reading'],
     description:
       'Spacious Queens landmark with vintage leather sofas, reliable outlets, fast WiFi, and cold-brew flights.',
@@ -1381,6 +1390,7 @@ export const EXPANDED_PLACES: PlaceItem[] = [
     priceTag: '~$10',
     priceNumeric: 10,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Quiet', 'Desk Seating'],
     topics: ['Reading', 'Book Club', 'Silent Study'],
     description:
       'Waterfront bookstore with an upstairs cafe and quiet window desks ideal for reading or remote work.',
@@ -1404,6 +1414,7 @@ export const EXPANDED_PLACES: PlaceItem[] = [
     priceTag: '~$8',
     priceNumeric: 8,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Lively', 'Pets Not Allowed'],
     topics: ['Coffee Tasting', 'Sketching'],
     description:
       'Beloved screen-free espresso bar famous for olive oil cake, lively banter, and standout cortados.',
@@ -1427,6 +1438,7 @@ export const EXPANDED_PLACES: PlaceItem[] = [
     priceTag: '~$14',
     priceNumeric: 14,
     accessible: false,
+    tags: ['Indoor', 'Romantic', 'Cozy', '18+'],
     topics: ['Coffee Tasting', 'Reading', 'Jazz'],
     description:
       'Historic 1927 Italian coffeehouse with dim candlelit tables, antique espresso machinery, and late-night conversation.',
@@ -1450,6 +1462,7 @@ export const EXPANDED_PLACES: PlaceItem[] = [
     priceTag: '~$12',
     priceNumeric: 12,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Quiet', 'Pets Not Allowed'],
     topics: ['Coffee Tasting', 'Photography', 'Sketching'],
     description:
       'Sun-drenched whitewashed roastery known for delicate light-roast filter coffees and tranquil skylight seating.',
@@ -1473,6 +1486,7 @@ export const EXPANDED_PLACES: PlaceItem[] = [
     priceTag: '~$14',
     priceNumeric: 14,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Lively'],
     topics: ['Coffee Tasting', 'Silent Study'],
     description:
       'Airy Brooklyn roastery and cafe with a bright rear dining area, reliable outlets, and weekday WFH tables.',
@@ -1496,6 +1510,7 @@ export const EXPANDED_PLACES: PlaceItem[] = [
     priceTag: '~$10',
     priceNumeric: 10,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', 'Pet Friendly'],
     topics: ['Coffee Tasting', 'Silent Study', 'Knitting'],
     description:
       'Cozy brick-walled roaster offering solo side tables, steady WiFi, wall plugs, and homemade scones.',
@@ -1519,6 +1534,7 @@ export const EXPANDED_PLACES: PlaceItem[] = [
     priceTag: '~$9',
     priceNumeric: 9,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Lively'],
     topics: ['Coffee Tasting', 'Silent Study'],
     description:
       'Dependable neighborhood espresso bar with long window counters, laptop plugs, and bright morning light.',
@@ -1542,6 +1558,7 @@ export const EXPANDED_PLACES: PlaceItem[] = [
     priceTag: 'Free',
     priceNumeric: 0,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Quiet', 'All Ages', 'Pets Not Allowed'],
     topics: ['Silent Study', 'Reading', 'Book Club'],
     description:
       'Art Deco Brooklyn flagship library with sunlit study desks, desk outlets, and peaceful reading halls.',
@@ -1565,6 +1582,7 @@ export const EXPANDED_PLACES: PlaceItem[] = [
     priceTag: '~$12',
     priceNumeric: 12,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', 'Romantic'],
     topics: ['Coffee Tasting', 'Sketching', 'Silent Study'],
     description:
       'Design-minded waterfront cafe transitioning from calm WFH espresso mornings into warm evening lounge hours.',
@@ -1588,6 +1606,7 @@ export const EXPANDED_PLACES: PlaceItem[] = [
     priceTag: '~$12',
     priceNumeric: 12,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Lively', 'Communal Seating'],
     topics: ['Coffee Tasting', 'Photography'],
     description:
       'Bustling flagship coffeehouse with tall windows, wide group tables, outlets, and energetic Williamsburg crowds.',
@@ -1611,6 +1630,7 @@ export const EXPANDED_PLACES: PlaceItem[] = [
     priceTag: '~$16',
     priceNumeric: 16,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Quiet', 'Romantic', 'Pets Not Allowed'],
     topics: ['Reading', 'Coffee Tasting'],
     description:
       'Serene Taiwanese tea room designed for slow analog afternoons, quiet reading, and fragrant oolong pours.',
@@ -1634,6 +1654,7 @@ export const EXPANDED_PLACES: PlaceItem[] = [
     priceTag: '~$10',
     priceNumeric: 10,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor & Outdoor', 'Outdoor Seating', 'Quiet', 'Pet Friendly'],
     topics: ['Silent Study', 'Coffee Tasting', 'Reading'],
     description:
       'Hidden-gem cafe featuring a quiet back garden patio, indoor desk plugs, fast WiFi, and warm maple lattes.',
@@ -1657,6 +1678,7 @@ export const EXPANDED_PLACES: PlaceItem[] = [
     priceTag: '~$9',
     priceNumeric: 9,
     accessible: true,
+    tags: ['Indoor', 'Cozy'],
     topics: ['Coffee Tasting', 'Silent Study'],
     description:
       'Intimate Theater District espresso bar with clean counter seating, wall outlets, and friendly neighborhood baristas.',
@@ -1680,6 +1702,7 @@ export const EXPANDED_PLACES: PlaceItem[] = [
     priceTag: '~$9',
     priceNumeric: 9,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', 'Booth Seating'],
     topics: ['Silent Study', 'Coffee Tasting', 'Reading'],
     description:
       'Warm neighborhood third place with deep booths, reliable WiFi, power strips, and smooth soul playlists.',
@@ -1703,6 +1726,7 @@ export const EXPANDED_PLACES: PlaceItem[] = [
     priceTag: '~$8',
     priceNumeric: 8,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy'],
     topics: ['Coffee Tasting', 'Book Club'],
     description:
       'Community-centered uptown cafe with exposed brick, local art walls, strong WiFi, and hearty breakfast sandwiches.',
@@ -1726,6 +1750,7 @@ export const EXPANDED_PLACES: PlaceItem[] = [
     priceTag: '~$10',
     priceNumeric: 10,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Quiet', 'Pets Not Allowed'],
     topics: ['Silent Study', 'Reading', 'Coffee Tasting'],
     description:
       'Quiet uptown bakery-cafe with bright window tables, power plugs, steady WiFi, and fresh cinnamon knots.',
@@ -1749,6 +1774,7 @@ export const EXPANDED_PLACES: PlaceItem[] = [
     priceTag: '~$10',
     priceNumeric: 10,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Lively', 'All Ages'],
     topics: ['Board Games', 'Coffee Tasting'],
     description:
       'Manhattan’s original board game cafe with floor-to-ceiling shelves of tabletop games, espresso drinks, and late-night tables.',
@@ -1772,6 +1798,7 @@ export const EXPANDED_PLACES: PlaceItem[] = [
     priceTag: '~$12',
     priceNumeric: 12,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Lively', '18+'],
     topics: ['Board Games', 'Coffee Tasting'],
     description:
       'Welcoming Midtown board game cafe and daytime study spot with 300+ tabletop titles, spacious tables, and craft espresso.',
@@ -1795,6 +1822,7 @@ export const EXPANDED_PLACES: PlaceItem[] = [
     priceTag: '~$15',
     priceNumeric: 15,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Lively', 'All Ages'],
     topics: ['Board Games', 'Coffee Tasting'],
     description:
       'Lively Brooklyn board game cafe serving brown-sugar boba, pour-over coffee, and hundreds of tabletop classics.',
@@ -1818,6 +1846,7 @@ export const EXPANDED_PLACES: PlaceItem[] = [
     priceTag: '~$12',
     priceNumeric: 12,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Lively', '18+'],
     topics: ['Board Games', 'Coffee Tasting'],
     description:
       'Sprawling Manhattan board game cafe with over 1,000 games, cafe snacks, and friendly game teachers on hand.',
@@ -1841,6 +1870,7 @@ export const EXPANDED_PLACES: PlaceItem[] = [
     priceTag: '~$14',
     priceNumeric: 14,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Quiet'],
     topics: ['Silent Study', 'Coffee Tasting'],
     description:
       'Nordic-inspired Tribeca cafe with generous pale-oak work tables, wall outlets, crisp WiFi, and wholesome grain bowls.',
@@ -1864,6 +1894,7 @@ export const EXPANDED_PLACES: PlaceItem[] = [
     priceTag: '~$12',
     priceNumeric: 12,
     accessible: true,
+    tags: ['Wheelchair Accessible'],
     topics: ['Coffee Tasting', 'Silent Study'],
     description:
       'Multi-roaster specialty bar featuring rotating international coffees, counter outlets, and fast weekday WiFi.',
@@ -1887,6 +1918,7 @@ export const EXPANDED_PLACES: PlaceItem[] = [
     priceTag: '~$15',
     priceNumeric: 15,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Quiet', 'Pets Not Allowed'],
     topics: ['Reading', 'Sketching', 'Coffee Tasting'],
     description:
       'Minimalist Japanese tea bar for quiet matcha whisking, sencha flights, and screen-free afternoon reflection.',
@@ -1910,6 +1942,7 @@ export const EXPANDED_PLACES: PlaceItem[] = [
     priceTag: '~$12',
     priceNumeric: 12,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Quiet'],
     topics: ['Coffee Tasting', 'Silent Study'],
     description:
       'Craft coffee bar known for deconstructed lattes, clean individual work tables, outlets, and calm daytime focus.',
@@ -1933,6 +1966,7 @@ export const EXPANDED_PLACES: PlaceItem[] = [
     priceTag: '~$8',
     priceNumeric: 8,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Quiet', 'Desk Seating'],
     topics: ['Silent Study', 'Reading', 'Coffee Tasting'],
     description:
       'Late-evening Queens study cafe with partitioned solo desks, surge-protected outlets, fiber WiFi, and quiet focus.',

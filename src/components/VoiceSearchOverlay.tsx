@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { ArrowRight, Mic, X } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowLeft, ArrowRight, Mic, X } from 'lucide-react';
 
 interface VoiceSearchOverlayProps {
   onClose: () => void;
@@ -39,32 +39,13 @@ export function VoiceSearchOverlay({
   onClose,
   onCompleteVoiceSearch,
 }: VoiceSearchOverlayProps) {
-  const [scenario, setScenario] = useState<VoiceScenario>(VOICE_SCENARIOS[0]);
-  const [step, setStep] = useState<'listening' | 'user-spoke' | 'assistant-replied'>(
-    'listening'
+  const [selectedScenario, setSelectedScenario] = useState<VoiceScenario | null>(
+    null
   );
-
-  useEffect(() => {
-    setStep('listening');
-    const t1 = window.setTimeout(() => {
-      setStep('user-spoke');
-    }, 450);
-    const t2 = window.setTimeout(() => {
-      setStep('assistant-replied');
-    }, 1150);
-    const t3 = window.setTimeout(() => {
-      onCompleteVoiceSearch(scenario.searchQuery, scenario.resultTab);
-    }, 3400);
-
-    return () => {
-      window.clearTimeout(t1);
-      window.clearTimeout(t2);
-      window.clearTimeout(t3);
-    };
-  }, [scenario, onCompleteVoiceSearch]);
+  const [isListening, setIsListening] = useState(true);
 
   const handleSelectScenario = (next: VoiceScenario) => {
-    setScenario(next);
+    setSelectedScenario(next);
   };
 
   return (
@@ -76,91 +57,66 @@ export function VoiceSearchOverlay({
     >
       {/* Top Bar */}
       <div className="flex items-center justify-between">
-        <span className="text-[13px] font-semibold tracking-wider text-[#7DE2D1]">
-          VOICE SEARCH
-        </span>
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close voice search"
-          className="w-10 h-10 -mr-2 rounded-full bg-[#2B2C28] text-[#FFFAFB] flex items-center justify-center hover:bg-[#339989] transition-colors"
+          aria-label="Go back"
+          className="w-10 h-10 -ml-2 rounded-full bg-[#2B2C28] text-[#FFFAFB] flex items-center justify-center hover:bg-[#339989] transition-colors"
         >
-          <X className="w-5 h-5" />
+          <ArrowLeft className="w-5 h-5" />
         </button>
+        <span className="text-[13px] font-semibold tracking-wider text-[#7DE2D1]">
+          VOICE SEARCH
+        </span>
+        <div className="w-10 h-10 -mr-2" aria-hidden="true" />
       </div>
 
-      {/* Speech Bubbles Conversation Area */}
-      <div className="flex-1 flex flex-col justify-center gap-3.5 py-6">
-        {step === 'listening' && (
-          <p className="text-center text-[15px] font-medium text-[#FFFAFB]/80">
-            Listening for NYC places or events...
+      {/* Prompt, Conversation Bubbles & Options */}
+      <div className="flex-1 flex flex-col justify-center gap-5 py-4">
+        {!selectedScenario ? (
+          <p className="text-center text-[18px] font-semibold leading-snug text-[#FFFAFB] px-2">
+            What kind of spot are you in the mood for today?
           </p>
-        )}
+        ) : (
+          <div className="flex flex-col gap-3">
+            <div className="flex justify-end" data-testid="voice-user-bubble">
+              <div className="max-w-[82%] rounded-2xl rounded-br-sm bg-[#339989] text-[#FFFAFB] px-4 py-3 text-[14.5px] font-semibold shadow-sm">
+                &ldquo;{selectedScenario.utterance}&rdquo;
+              </div>
+            </div>
 
-        {(step === 'user-spoke' || step === 'assistant-replied') && (
-          <div className="flex justify-end" data-testid="voice-user-bubble">
-            <div className="max-w-[82%] rounded-2xl rounded-br-sm bg-[#339989] text-[#FFFAFB] px-4 py-3 text-[14.5px] font-semibold shadow-sm">
-              &ldquo;{scenario.utterance}&rdquo;
+            <div className="flex justify-start" data-testid="voice-assistant-bubble">
+              <div className="max-w-[88%] rounded-2xl rounded-bl-sm bg-[#2B2C28] border border-[#7DE2D1]/30 text-[#FFFAFB] px-4 py-3 text-[13.5px] leading-relaxed">
+                {selectedScenario.reply}
+              </div>
+            </div>
+
+            <div className="pt-1 flex justify-center">
+              <button
+                type="button"
+                onClick={() =>
+                  onCompleteVoiceSearch(
+                    selectedScenario.searchQuery,
+                    selectedScenario.resultTab
+                  )
+                }
+                className="inline-flex items-center gap-2 px-5 min-h-[44px] rounded-xl bg-[#7DE2D1] text-[#131515] text-[14px] font-bold hover:bg-[#FFFAFB] transition-colors"
+              >
+                <span>View Matching Results</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
             </div>
           </div>
         )}
 
-        {step === 'assistant-replied' && (
-          <div className="flex justify-start" data-testid="voice-assistant-bubble">
-            <div className="max-w-[88%] rounded-2xl rounded-bl-sm bg-[#2B2C28] border border-[#7DE2D1]/30 text-[#FFFAFB] px-4 py-3 text-[13.5px] leading-relaxed">
-              {scenario.reply}
-            </div>
-          </div>
-        )}
-
-        {step === 'assistant-replied' && (
-          <div className="pt-2 flex justify-center">
-            <button
-              type="button"
-              onClick={() =>
-                onCompleteVoiceSearch(scenario.searchQuery, scenario.resultTab)
-              }
-              className="inline-flex items-center gap-2 px-5 min-h-[44px] rounded-xl bg-[#7DE2D1] text-[#131515] text-[14px] font-bold hover:bg-[#FFFAFB] transition-colors"
-            >
-              <span>View Matching Results</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
-        )}
-      </div>
-
-      {/* Large Center Mic & Quick Voice Prompts */}
-      <div className="space-y-4 pb-2">
-        <div className="flex flex-col items-center gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              if (step === 'assistant-replied') {
-                onCompleteVoiceSearch(scenario.searchQuery, scenario.resultTab);
-              } else {
-                setStep('assistant-replied');
-              }
-            }}
-            aria-label="Activate microphone or view results"
-            className="w-20 h-20 rounded-full bg-[#339989] text-[#FFFAFB] flex items-center justify-center shadow-[0_0_0_12px_rgba(125,226,209,0.18)] hover:bg-[#7DE2D1] hover:text-[#131515] transition-colors"
-          >
-            <Mic className="w-9 h-9" strokeWidth={2} />
-          </button>
-          <span className="text-[12px] text-[#FFFAFB]/65">
-            {step === 'assistant-replied'
-              ? 'Tap mic or button above to see results'
-              : 'Tap a sample prompt below'}
-          </span>
-        </div>
-
-        {/* Sample Voice Prompts */}
-        <div className="space-y-1.5">
+        {/* Voice Options (appear after the prompt) */}
+        <div className="space-y-2">
           <p className="text-[11px] font-semibold text-[#FFFAFB]/55 text-center">
             Try saying
           </p>
           <div className="flex flex-wrap justify-center gap-1.5">
             {VOICE_SCENARIOS.map((item) => {
-              const isSelected = item.utterance === scenario.utterance;
+              const isSelected = item.utterance === selectedScenario?.utterance;
               return (
                 <button
                   key={item.utterance}
@@ -177,6 +133,51 @@ export function VoiceSearchOverlay({
               );
             })}
           </div>
+        </div>
+      </div>
+
+      {/* Bottom Center Mic Indicator with Moving Halo & Stop Talking Cross */}
+      <div className="flex flex-col items-center gap-2 pt-2 pb-2">
+        <div className="relative flex items-center justify-center w-28 h-28">
+          {isListening && (
+            <>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-2 rounded-full border border-[#7DE2D1]/55 tp-mic-halo-pulse"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-2 rounded-full border border-[#339989]/60 tp-mic-halo-pulse-delayed"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-1 rounded-full bg-[conic-gradient(from_0deg,rgba(125,226,209,0.55),rgba(51,153,137,0.12),rgba(125,226,209,0.55))] blur-[6px] tp-mic-halo-orbit"
+              />
+            </>
+          )}
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none relative z-10 w-20 h-20 rounded-full bg-[#339989] text-[#FFFAFB] flex items-center justify-center transition-shadow ${
+              isListening
+                ? 'shadow-[0_0_24px_rgba(125,226,209,0.35)]'
+                : ''
+            }`}
+          >
+            <Mic className="w-9 h-9" strokeWidth={2} />
+          </div>
+        </div>
+
+        <div className="h-8 flex items-center justify-center">
+          {isListening && (
+            <button
+              type="button"
+              onClick={() => setIsListening(false)}
+              aria-label="Stop talking"
+              className="w-8 h-8 rounded-full bg-[#2B2C28] border border-[#FFFAFB]/20 text-[#FFFAFB]/80 flex items-center justify-center hover:bg-[#FFFAFB]/15 hover:text-[#FFFAFB] transition-colors"
+            >
+              <X className="w-4 h-4" strokeWidth={2.2} />
+            </button>
+          )}
         </div>
       </div>
     </div>

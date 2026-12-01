@@ -109,6 +109,22 @@ export function PlaceDetailScreen({ place, onBack }: PlaceDetailScreenProps) {
           {place.description}
         </p>
       </section>
+
+      {place.tags.length > 0 && (
+        <section className="space-y-2">
+          <h2 className="text-[13px] font-bold text-[#2B2C28]/75">Place Tags</h2>
+          <div className="flex flex-wrap gap-2" data-testid="place-tags">
+            {place.tags.map((tag) => (
+              <span
+                key={tag}
+                className="px-2.5 py-1 rounded-md border border-[#2B2C28]/20 bg-[#FFFAFB] text-[12px] font-semibold text-[#2B2C28]"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        </section>
+      )}
     </main>
   );
 }

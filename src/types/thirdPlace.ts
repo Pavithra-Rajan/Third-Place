@@ -23,7 +23,7 @@ export interface EventItem {
   price: string; // "Free", "$10", "$15", etc.
   priceNumeric: number;
   description: string;
-  tags: string[]; // e.g. ["Accessible", "18+"]
+  tags: string[]; // e.g. ["Wheelchair Accessible", "Cozy", "Indoor"]
   accessible: boolean;
   topics: string[]; // e.g. ["Chess", "Board Games"]
   imageLabel: string;
@@ -49,6 +49,7 @@ export interface PlaceItem {
   priceTag: string; // "Free", "~$8", "~$15", "~$25"
   priceNumeric: number;
   accessible: boolean;
+  tags: string[];
   topics: string[];
   description: string;
   imageLabel: string;

@@ -40,6 +40,20 @@ test('mock data contains 120 total items with a 60:40 split (72 events, 48 place
   assert.equal(uniquePlaceIds.size, INITIAL_PLACES.length);
 });
 
+test('all events and places have 1 to 5 tags and replace Accessible with Wheelchair Accessible', () => {
+  for (const evt of INITIAL_EVENTS) {
+    assert.ok(evt.tags.length >= 1 && evt.tags.length <= 5, `Event ${evt.id} tag count: ${evt.tags.length}`);
+    assert.equal(evt.tags.includes('Accessible'), false, `Event ${evt.id} still uses Accessible`);
+  }
+  for (const plc of INITIAL_PLACES) {
+    assert.ok(plc.tags.length >= 1 && plc.tags.length <= 5, `Place ${plc.id} tag count: ${plc.tags.length}`);
+    assert.equal(plc.tags.includes('Accessible'), false, `Place ${plc.id} still uses Accessible`);
+    if (plc.seatingType === 'Outdoor Patio') {
+      assert.ok(plc.tags.includes('Outdoor Seating'), `Outdoor place ${plc.id} missing Outdoor Seating`);
+    }
+  }
+});
+
 test('filterAndSortPlaces applies WiFi, power supply, noise, open till, and distance sorting', () => {
   const filtered = filterAndSortPlaces(INITIAL_PLACES, '', {
     ...DEFAULT_PLACE_FILTERS,

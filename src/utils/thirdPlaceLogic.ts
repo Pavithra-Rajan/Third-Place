@@ -487,6 +487,14 @@ export function getNearestCostSliderIndex(dollars: number): number {
   return nearestIdx;
 }
 
+export function isCostSliderStop(dollars: number): boolean {
+  return (COST_SLIDER_STOPS as readonly number[]).includes(dollars);
+}
+
+export function sanitizeCustomCostDigits(raw: string): string {
+  return raw.replace(/\D/g, '');
+}
+
 export function parseCustomCostInput(raw: string): {
   valid: boolean;
   value: number | null;

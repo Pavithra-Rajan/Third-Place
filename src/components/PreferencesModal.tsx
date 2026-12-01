@@ -9,9 +9,11 @@ import {
   formatCostPreference,
   formatDistancePreference,
   getNearestCostSliderIndex,
+  isCostSliderStop,
   milesToDistanceSliderValue,
   parseCustomCostInput,
   resolveDistanceSliderChange,
+  sanitizeCustomCostDigits,
 } from '../utils/thirdPlaceLogic';
 
 interface PreferencesModalProps {
@@ -29,8 +31,11 @@ export function PreferencesModal({
   const [interestInput, setInterestInput] = useState('');
   const [showDropdown, setShowDropdown] = useState(false);
   const [showTooltip, setShowTooltip] = useState(false);
+  const [useCustomCost, setUseCustomCost] = useState(
+    () => !isCostSliderStop(currentPreferences.maxCostDollars)
+  );
   const [customCostText, setCustomCostText] = useState(
-    String(currentPreferences.maxCostDollars)
+    String(Math.round(currentPreferences.maxCostDollars))
   );
   const [costError, setCostError] = useState<string | null>(null);
 
@@ -91,13 +96,27 @@ export function PreferencesModal({
     setCostError(null);
   };
 
+  const handleToggleCustomCost = (checked: boolean) => {
+    setUseCustomCost(checked);
+    setCostError(null);
+    if (checked) {
+      setCustomCostText(String(Math.round(draft.maxCostDollars)));
+    } else {
+      const nearestStop =
+        COST_SLIDER_STOPS[getNearestCostSliderIndex(draft.maxCostDollars)];
+      setDraft((prev) => ({ ...prev, maxCostDollars: nearestStop }));
+      setCustomCostText(String(nearestStop));
+    }
+  };
+
   const handleCustomCostChange = (raw: string) => {
-    setCustomCostText(raw);
-    if (!raw.trim()) {
+    const digitsOnly = sanitizeCustomCostDigits(raw);
+    setCustomCostText(digitsOnly);
+    if (!digitsOnly) {
       setCostError(null);
       return;
     }
-    const parsed = parseCustomCostInput(raw);
+    const parsed = parseCustomCostInput(digitsOnly);
     if (parsed.valid && parsed.value !== null) {
       setDraft((prev) => ({ ...prev, maxCostDollars: parsed.value! }));
       setCostError(null);
@@ -108,8 +127,6 @@ export function PreferencesModal({
 
   const handleCustomCostBlur = () => {
     if (!customCostText.trim()) {
-      setCustomCostText(String(draft.maxCostDollars));
-      setCostError(null);
       return;
     }
     const parsed = parseCustomCostInput(customCostText);
@@ -123,12 +140,16 @@ export function PreferencesModal({
   };
 
   const handleSave = () => {
-    const parsed = parseCustomCostInput(customCostText);
-    if (!parsed.valid || parsed.value === null) {
-      setCostError(parsed.error ?? 'Enter a valid dollar amount.');
+    if (useCustomCost) {
+      const parsed = parseCustomCostInput(customCostText);
+      if (!parsed.valid || parsed.value === null) {
+        setCostError(parsed.error ?? 'Enter a valid dollar amount.');
+        return;
+      }
+      onSave({ ...draft, maxCostDollars: parsed.value });
       return;
     }
-    onSave({ ...draft, maxCostDollars: parsed.value });
+    onSave(draft);
   };
 
   const distanceSliderValue = milesToDistanceSliderValue(draft.maxDistanceMiles);
@@ -422,11 +443,15 @@ export function PreferencesModal({
             </div>
           </div>
 
-          {/* Cost Slider ($0, $10, $30, $50) + Custom Dollar Input */}
+          {/* Cost Slider ($0, $10, $30, $50) or Custom Amount Text Box */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <label
-                htmlFor="preferences-cost-slider"
+                htmlFor={
+                  useCustomCost
+                    ? 'preferences-cost-custom'
+                    : 'preferences-cost-slider'
+                }
                 className="text-[13.5px] font-bold text-[#131515]"
               >
                 Cost
@@ -435,98 +460,117 @@ export function PreferencesModal({
                 data-testid="cost-value-label"
                 className="text-[13px] font-bold text-[#339989] tabular-nums"
               >
-                {formatCostPreference(draft.maxCostDollars)}
-              </span>
-            </div>
-            <input
-              id="preferences-cost-slider"
-              type="range"
-              min={0}
-              max={COST_SLIDER_STOPS.length - 1}
-              step={1}
-              value={costSliderIndex}
-              aria-valuetext={formatCostPreference(draft.maxCostDollars)}
-              onChange={(e) => {
-                const idx = Number(e.target.value);
-                handleCostSliderChange(COST_SLIDER_STOPS[idx]);
-              }}
-              className="w-full tp-slider"
-            />
-            <div className="relative h-4 text-[11px] font-medium text-[#2B2C28]/65 tabular-nums select-none">
-              <span
-                data-testid="cost-tick-0"
-                className={`absolute left-0 ${
-                  draft.maxCostDollars === 0 ? 'font-bold text-[#339989]' : ''
-                }`}
-              >
-                $0
-              </span>
-              <span
-                data-testid="cost-tick-10"
-                className={`absolute left-[calc(11px+(100%-22px)*0.333333)] -translate-x-1/2 ${
-                  draft.maxCostDollars === 10 ? 'font-bold text-[#339989]' : ''
-                }`}
-              >
-                $10
-              </span>
-              <span
-                data-testid="cost-tick-30"
-                className={`absolute left-[calc(11px+(100%-22px)*0.666667)] -translate-x-1/2 ${
-                  draft.maxCostDollars === 30 ? 'font-bold text-[#339989]' : ''
-                }`}
-              >
-                $30
-              </span>
-              <span
-                data-testid="cost-tick-50"
-                className={`absolute right-0 ${
-                  draft.maxCostDollars === 50 ? 'font-bold text-[#339989]' : ''
-                }`}
-              >
-                $50
+                {useCustomCost && !customCostText.trim()
+                  ? '—'
+                  : formatCostPreference(draft.maxCostDollars)}
               </span>
             </div>
 
-            <div className="pt-1 flex items-center justify-between gap-2.5">
-              <label
-                htmlFor="preferences-cost-custom"
-                className="text-[12.5px] font-semibold text-[#2B2C28]/80 whitespace-nowrap"
-              >
-                Custom max ($)
-              </label>
-              <div className="relative w-32">
-                <span
-                  aria-hidden="true"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-[13px] font-semibold text-[#2B2C28]/65 pointer-events-none"
-                >
-                  $
-                </span>
+            <label
+              htmlFor="preferences-cost-custom-toggle"
+              className="inline-flex items-center gap-2 cursor-pointer select-none"
+            >
+              <input
+                id="preferences-cost-custom-toggle"
+                type="checkbox"
+                checked={useCustomCost}
+                onChange={(e) => handleToggleCustomCost(e.target.checked)}
+                className="w-3.5 h-3.5 rounded accent-[#339989] cursor-pointer"
+              />
+              <span className="text-[12px] font-medium text-[#2B2C28]/80">
+                Set custom amount
+              </span>
+            </label>
+
+            {!useCustomCost ? (
+              <>
                 <input
-                  id="preferences-cost-custom"
-                  type="text"
-                  inputMode="decimal"
-                  value={customCostText}
-                  onChange={(e) => handleCustomCostChange(e.target.value)}
-                  onBlur={handleCustomCostBlur}
-                  placeholder="e.g. 75"
-                  aria-invalid={Boolean(costError)}
-                  aria-describedby={costError ? 'preferences-cost-error' : undefined}
-                  className={`w-full min-h-[38px] pl-7 pr-3 rounded-xl border bg-[#FFFAFB] text-[13.5px] font-semibold text-[#131515] tabular-nums focus:outline-none ${
-                    costError
-                      ? 'border-red-600 focus:border-red-600'
-                      : 'border-[#2B2C28]/25 focus:border-[#339989]'
-                  }`}
+                  id="preferences-cost-slider"
+                  type="range"
+                  min={0}
+                  max={COST_SLIDER_STOPS.length - 1}
+                  step={1}
+                  value={costSliderIndex}
+                  aria-valuetext={formatCostPreference(draft.maxCostDollars)}
+                  onChange={(e) => {
+                    const idx = Number(e.target.value);
+                    handleCostSliderChange(COST_SLIDER_STOPS[idx]);
+                  }}
+                  className="w-full tp-slider"
                 />
+                <div className="relative h-4 text-[11px] font-medium text-[#2B2C28]/65 tabular-nums select-none">
+                  <span
+                    data-testid="cost-tick-0"
+                    className={`absolute left-0 ${
+                      draft.maxCostDollars === 0 ? 'font-bold text-[#339989]' : ''
+                    }`}
+                  >
+                    $0
+                  </span>
+                  <span
+                    data-testid="cost-tick-10"
+                    className={`absolute left-[calc(11px+(100%-22px)*0.333333)] -translate-x-1/2 ${
+                      draft.maxCostDollars === 10 ? 'font-bold text-[#339989]' : ''
+                    }`}
+                  >
+                    $10
+                  </span>
+                  <span
+                    data-testid="cost-tick-30"
+                    className={`absolute left-[calc(11px+(100%-22px)*0.666667)] -translate-x-1/2 ${
+                      draft.maxCostDollars === 30 ? 'font-bold text-[#339989]' : ''
+                    }`}
+                  >
+                    $30
+                  </span>
+                  <span
+                    data-testid="cost-tick-50"
+                    className={`absolute right-0 ${
+                      draft.maxCostDollars === 50 ? 'font-bold text-[#339989]' : ''
+                    }`}
+                  >
+                    $50
+                  </span>
+                </div>
+              </>
+            ) : (
+              <div className="space-y-1.5">
+                <div className="relative">
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 text-[13.5px] font-semibold text-[#2B2C28]/65 pointer-events-none"
+                  >
+                    $
+                  </span>
+                  <input
+                    id="preferences-cost-custom"
+                    type="text"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
+                    value={customCostText}
+                    onChange={(e) => handleCustomCostChange(e.target.value)}
+                    onBlur={handleCustomCostBlur}
+                    placeholder="Enter amount"
+                    aria-label="Custom amount in dollars"
+                    aria-invalid={Boolean(costError)}
+                    aria-describedby={costError ? 'preferences-cost-error' : undefined}
+                    className={`w-full min-h-[42px] pl-7 pr-3 rounded-xl border bg-[#FFFAFB] text-[13.5px] font-semibold text-[#131515] tabular-nums placeholder:font-normal placeholder:text-[#2B2C28]/45 focus:outline-none ${
+                      costError
+                        ? 'border-red-600 focus:border-red-600'
+                        : 'border-[#2B2C28]/25 focus:border-[#339989]'
+                    }`}
+                  />
+                </div>
+                {costError && (
+                  <p
+                    id="preferences-cost-error"
+                    role="alert"
+                    className="text-[12px] text-red-600 font-medium"
+                  >
+                    {costError}
+                  </p>
+                )}
               </div>
-            </div>
-            {costError && (
-              <p
-                id="preferences-cost-error"
-                role="alert"
-                className="text-[12px] text-red-600 font-medium"
-              >
-                {costError}
-              </p>
             )}
           </div>
         </div>

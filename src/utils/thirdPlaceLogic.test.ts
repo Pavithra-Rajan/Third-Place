@@ -18,10 +18,12 @@ import {
   getNearestCostSliderIndex,
   getRecommendedItems,
   inferPreferredResultTab,
+  isCostSliderStop,
   milesToDistanceSliderValue,
   parseCustomCostInput,
   removeFilterChip,
   resolveDistanceSliderChange,
+  sanitizeCustomCostDigits,
   validateCreateEventForm,
 } from './thirdPlaceLogic';
 
@@ -179,6 +181,17 @@ test('distance and cost formatting and custom cost parsing handle edge cases', (
   assert.equal(parseCustomCostInput('').valid, false);
 
   assert.deepEqual([...COST_SLIDER_STOPS], [0, 10, 30, 50]);
+  assert.equal(isCostSliderStop(0), true);
+  assert.equal(isCostSliderStop(30), true);
+  assert.equal(isCostSliderStop(50), true);
+  assert.equal(isCostSliderStop(25), false);
+  assert.equal(isCostSliderStop(75), false);
+
+  assert.equal(sanitizeCustomCostDigits('75'), '75');
+  assert.equal(sanitizeCustomCostDigits('abc75!@#'), '75');
+  assert.equal(sanitizeCustomCostDigits('-12.50$'), '1250');
+  assert.equal(sanitizeCustomCostDigits('abc'), '');
+
   assert.equal(getNearestCostSliderIndex(0), 0);
   assert.equal(getNearestCostSliderIndex(10), 1);
   assert.equal(getNearestCostSliderIndex(12), 1);

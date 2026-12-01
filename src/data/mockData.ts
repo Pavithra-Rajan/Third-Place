@@ -111,14 +111,14 @@ export const INITIAL_EVENTS: EventItem[] = [
     neighborhood: 'Greenwich Village',
     distanceMiles: 0.6,
     host: 'Downtown Chess Collective',
-    date: 'Sat, Nov 28',
-    isoDate: '2026-11-28',
-    time: '2:00 PM – 5:30 PM',
+    date: 'Wed, Dec 2',
+    isoDate: '2026-12-02',
+    time: '8:00 AM – 10:30 AM',
     price: 'Free',
     priceNumeric: 0,
     description:
       'Casual blitz and classical games on the southwest tables. Extra boards and clocks are available—drop in solo or bring a friend. All ratings welcome.',
-    tags: ['Accessible', 'All Ages', 'Outdoor'],
+    tags: ['Wheelchair Accessible', 'Outdoor', 'Outdoor Seating', 'Quiet', 'Pet Friendly'],
     accessible: true,
     topics: ['Chess', 'Board Games'],
     imageLabel: 'Event Photo',
@@ -132,14 +132,14 @@ export const INITIAL_EVENTS: EventItem[] = [
     neighborhood: 'Midtown',
     distanceMiles: 1.1,
     host: 'NYPL Community Programs',
-    date: 'Fri, Nov 27',
-    isoDate: '2026-11-27',
-    time: '6:00 PM – 8:30 PM',
+    date: 'Wed, Dec 2',
+    isoDate: '2026-12-02',
+    time: '8:30 AM – 10:00 AM',
     price: 'Free',
     priceNumeric: 0,
     description:
       'Friday evening chess tables and quiet strategy pairings inside the seventh-floor reading lounge. Step-free elevator entrance on 40th Street.',
-    tags: ['Accessible', '18+', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Quiet', 'Table Seating', 'Pets Not Allowed'],
     accessible: true,
     topics: ['Chess', 'Reading', 'Board Games'],
     imageLabel: 'Event Photo',
@@ -153,14 +153,14 @@ export const INITIAL_EVENTS: EventItem[] = [
     neighborhood: 'Upper West Side',
     distanceMiles: 2.3,
     host: 'Manhattan Gambit Club',
-    date: 'Thu, Dec 3',
-    isoDate: '2026-12-03',
-    time: '7:00 PM – 10:00 PM',
+    date: 'Wed, Dec 2',
+    isoDate: '2026-12-02',
+    time: '9:00 AM – 11:00 AM',
     price: '$10',
     priceNumeric: 10,
     description:
       'Friendly four-round Swiss pairings with espresso and pastries available at the counter. Admission includes table fee and tournament clock loan.',
-    tags: ['Accessible', '18+'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Quiet', 'Table Seating'],
     accessible: true,
     topics: ['Chess', 'Board Games', 'Coffee Tasting'],
     imageLabel: 'Event Photo',
@@ -181,7 +181,7 @@ export const INITIAL_EVENTS: EventItem[] = [
     priceNumeric: 10,
     description:
       'Hands-on cold-weather container gardening session covering winter herbs, soil composting, and small-balcony planters for NYC apartments.',
-    tags: ['Accessible', '18+'],
+    tags: ['Wheelchair Accessible', 'Outdoor', 'Outdoor Seating', 'Cozy'],
     accessible: true,
     topics: ['Gardening', 'Bonsai'],
     imageLabel: 'Event Photo',
@@ -202,7 +202,7 @@ export const INITIAL_EVENTS: EventItem[] = [
     priceNumeric: 25,
     description:
       'Learn pruning, wiring, and indoor care for miniature ficus and juniper trees. Starter shears and ceramic tray provided during the workshop.',
-    tags: ['Accessible', 'Beginner Friendly'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Quiet'],
     accessible: true,
     topics: ['Gardening', 'Bonsai'],
     imageLabel: 'Event Photo',
@@ -223,7 +223,7 @@ export const INITIAL_EVENTS: EventItem[] = [
     priceNumeric: 30,
     description:
       'Relaxed hand-building night for mugs and small plant pots. Includes stoneware clay, underglazes, and kiln firing pickup two weeks later.',
-    tags: ['Accessible', '18+'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', 'Pets Not Allowed'],
     accessible: true,
     topics: ['Pottery', 'Gardening'],
     imageLabel: 'Event Photo',
@@ -244,7 +244,7 @@ export const INITIAL_EVENTS: EventItem[] = [
     priceNumeric: 0,
     description:
       'Bring propagated cuttings, surplus seeds, or a spare terracotta pot to trade with neighbors. Hot herbal tea served at the garden pergola.',
-    tags: ['Accessible', 'Outdoor'],
+    tags: ['Wheelchair Accessible', 'Outdoor', 'Outdoor Seating', 'Pet Friendly'],
     accessible: true,
     topics: ['Gardening', 'Pottery'],
     imageLabel: 'Event Photo',
@@ -265,7 +265,7 @@ export const INITIAL_EVENTS: EventItem[] = [
     priceNumeric: 0,
     description:
       'Bring whatever book you are currently reading for one hour of companionable silence, followed by optional neighborhood book swaps.',
-    tags: ['Accessible', '18+'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Quiet', 'Cozy'],
     accessible: true,
     topics: ['Reading', 'Book Club', 'Silent Study'],
     imageLabel: 'Event Photo',
@@ -286,7 +286,7 @@ export const INITIAL_EVENTS: EventItem[] = [
     priceNumeric: 10,
     description:
       'Morning architectural sketching meetup over pour-over coffee. Bring a notebook and fineliner; no prior drawing experience required.',
-    tags: ['18+', 'Indoor'],
+    tags: ['Indoor', 'Cozy', 'Table Seating'],
     accessible: false,
     topics: ['Sketching', 'Coffee Tasting'],
     imageLabel: 'Event Photo',
@@ -307,7 +307,7 @@ export const INITIAL_EVENTS: EventItem[] = [
     priceNumeric: 15,
     description:
       'Intimate late-evening acoustic trio and open jazz standards jam. One drink or pastry minimum supports the local musicians.',
-    tags: ['18+', 'Indoor'],
+    tags: ['Indoor', 'Romantic', 'Cozy', '18+'],
     accessible: false,
     topics: ['Jazz', 'Open Mic', 'Coffee Tasting'],
     imageLabel: 'Event Photo',
@@ -328,7 +328,7 @@ export const INITIAL_EVENTS: EventItem[] = [
     priceNumeric: 12,
     description:
       'Guided conservatory and winter garden stroll overlooking the Hudson River, followed by botanical sketching in the heated glasshouse.',
-    tags: ['Accessible', 'All Ages', 'Outdoor'],
+    tags: ['Wheelchair Accessible', 'Outdoor', 'Outdoor Seating', 'Quiet', 'All Ages'],
     accessible: true,
     topics: ['Gardening', 'Sketching'],
     imageLabel: 'Event Photo',
@@ -349,7 +349,7 @@ export const INITIAL_EVENTS: EventItem[] = [
     priceNumeric: 0,
     description:
       'Relaxed midweek knitting and crochet meetup on the back couches. Bring any project in progress; beginners welcome with spare needles on hand.',
-    tags: ['Accessible', 'All Ages', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', 'Booth Seating', 'Pet Friendly'],
     accessible: true,
     topics: ['Knitting', 'Reading'],
     imageLabel: 'Event Photo',
@@ -370,7 +370,7 @@ export const INITIAL_EVENTS: EventItem[] = [
     priceNumeric: 12,
     description:
       'Drop-in strategy night at The Board Room, a cozy board game cafe with over 300 tabletop titles. Play Catan, Wingspan, or Ticket to Ride with matched tables; admission covers unlimited library access.',
-    tags: ['Accessible', '18+', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', 'Table Seating'],
     accessible: true,
     topics: ['Board Games', 'Coffee Tasting'],
     imageLabel: 'Event Photo',
@@ -391,7 +391,7 @@ export const INITIAL_EVENTS: EventItem[] = [
     priceNumeric: 10,
     description:
       'High-energy evening of Codenames, Wavelength, and Werewolf hosted inside The Board Room board game cafe. Solo attendees are paired into friendly groups, with craft sodas and snacks at the bar.',
-    tags: ['Accessible', '18+', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Lively', '18+'],
     accessible: true,
     topics: ['Board Games'],
     imageLabel: 'Event Photo',
@@ -412,7 +412,7 @@ export const INITIAL_EVENTS: EventItem[] = [
     priceNumeric: 8,
     description:
       'Afternoon cooperative board game cafe meetup at The Board Room featuring Pandemic, Spirit Island, and Azul. Game gurus teach the rules at each table so beginners can jump straight in.',
-    tags: ['Accessible', 'Beginner Friendly', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', 'All Ages'],
     accessible: true,
     topics: ['Board Games', 'Coffee Tasting'],
     imageLabel: 'Event Photo',
@@ -433,7 +433,7 @@ export const INITIAL_EVENTS: EventItem[] = [
     priceNumeric: 10,
     description:
       'Weekly open-table night at Manhattan’s original board game cafe. Explore modern Eurogames, party classics, and two-player favorites over espresso and draft kombucha.',
-    tags: ['Accessible', 'All Ages', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Lively', 'All Ages'],
     accessible: true,
     topics: ['Board Games', 'Coffee Tasting'],
     imageLabel: 'Event Photo',
@@ -454,7 +454,7 @@ export const INITIAL_EVENTS: EventItem[] = [
     priceNumeric: 15,
     description:
       'Relaxed weekend session at Brooklyn’s favorite board game cafe. Admission includes a three-hour game pass and one brown-sugar boba or pour-over coffee while playing Cascadia, Splendor, and Azul.',
-    tags: ['Accessible', 'Beginner Friendly', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', 'Table Seating'],
     accessible: true,
     topics: ['Board Games', 'Coffee Tasting'],
     imageLabel: 'Event Photo',
@@ -475,7 +475,7 @@ export const INITIAL_EVENTS: EventItem[] = [
     priceNumeric: 12,
     description:
       'Midweek gathering at one of NYC’s largest board game cafes, spotlighting indie deck-builders, tile-laying puzzles, and quick filler games. No group needed—table hosts match players on arrival.',
-    tags: ['Accessible', '18+', 'Indoor'],
+    tags: ['Wheelchair Accessible', 'Indoor', 'Lively'],
     accessible: true,
     topics: ['Board Games'],
     imageLabel: 'Event Photo',
@@ -503,6 +503,7 @@ export const INITIAL_PLACES: PlaceItem[] = [
     priceTag: '~$8',
     priceNumeric: 8,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', 'Booth Seating', 'Pet Friendly'],
     topics: ['Silent Study', 'Reading', 'Coffee Tasting', 'Knitting', 'Jazz'],
     description:
       'Neighborhood living-room cafe with deep couches, reliable WiFi, power outlets along the brick wall, and late evening hours.',
@@ -526,6 +527,7 @@ export const INITIAL_PLACES: PlaceItem[] = [
     priceTag: '~$15',
     priceNumeric: 15,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Lively', 'Communal Seating'],
     topics: ['Coffee Tasting', 'Gardening'],
     description:
       'Bright skylight atrium framed by a lush living plant wall. Long wooden communal tables make it a favorite midday WFH spot.',
@@ -549,6 +551,7 @@ export const INITIAL_PLACES: PlaceItem[] = [
     priceTag: 'Free',
     priceNumeric: 0,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Quiet', 'Desk Seating', 'Pets Not Allowed'],
     topics: ['Silent Study', 'Reading', 'Book Club'],
     description:
       'Iconic oak study tables with brass lamps, dedicated desk outlets, strict quiet focus, and zero purchase required.',
@@ -572,6 +575,7 @@ export const INITIAL_PLACES: PlaceItem[] = [
     priceTag: '~$8',
     priceNumeric: 8,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', 'Communal Seating'],
     topics: ['Silent Study', 'Coffee Tasting'],
     description:
       'Spacious student-and-freelancer staple with wall outlets, hearty pastries, and plenty of room to spread out a laptop and notebook.',
@@ -595,6 +599,7 @@ export const INITIAL_PLACES: PlaceItem[] = [
     priceTag: '~$15',
     priceNumeric: 15,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Quiet', 'Pets Not Allowed'],
     topics: ['Coffee Tasting', 'Reading', 'Sketching', 'Pottery'],
     description:
       'Nordic bakery and roaster best suited for analog reading, sketching, or catching up over cardamom buns without screens.',
@@ -618,6 +623,7 @@ export const INITIAL_PLACES: PlaceItem[] = [
     priceTag: '~$10',
     priceNumeric: 10,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Lively'],
     topics: ['Coffee Tasting', 'Photography'],
     description:
       'Industrial warehouse roastery with high ceilings, lively neighborhood chatter, and wide timber tables near the waterfront.',
@@ -641,6 +647,7 @@ export const INITIAL_PLACES: PlaceItem[] = [
     priceTag: '~$15',
     priceNumeric: 15,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', 'Booth Seating'],
     topics: ['Coffee Tasting', 'Board Games', 'Chess'],
     description:
       'Late-night Yemeni coffeehouse open until 11 PM with spiced Adeni chai, cozy booths, outlets, and warm evening study energy.',
@@ -664,6 +671,7 @@ export const INITIAL_PLACES: PlaceItem[] = [
     priceTag: '~$25',
     priceNumeric: 25,
     accessible: false,
+    tags: ['Outdoor', 'Outdoor Seating', 'Romantic', 'Cozy'],
     topics: ['Coffee Tasting', 'Sketching'],
     description:
       'Design-forward espresso parlor with outdoor courtyard tables and signature botanical lattes.',
@@ -687,6 +695,7 @@ export const INITIAL_PLACES: PlaceItem[] = [
     priceTag: '~$10',
     priceNumeric: 10,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', '21+'],
     topics: ['Silent Study', 'Reading', 'Book Club', 'Coffee Tasting'],
     description:
       'Bookstore cafe with plush armchairs, under-bench power outlets, fast WiFi, and calm daytime WFH energy.',
@@ -710,6 +719,7 @@ export const INITIAL_PLACES: PlaceItem[] = [
     priceTag: '~$8',
     priceNumeric: 8,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Quiet', 'Desk Seating'],
     topics: ['Silent Study', 'Coffee Tasting', 'Reading'],
     description:
       'Bright WFH-friendly coffee shop with solo window desks, abundant wall outlets, and steady low-key indie playlists.',
@@ -733,6 +743,7 @@ export const INITIAL_PLACES: PlaceItem[] = [
     priceTag: '~$12',
     priceNumeric: 12,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Quiet'],
     topics: ['Silent Study', 'Coffee Tasting'],
     description:
       'Sunlit Flatiron espresso bar with floral accents, long wooden work tables, wall outlets, and calm focus energy.',
@@ -756,6 +767,7 @@ export const INITIAL_PLACES: PlaceItem[] = [
     priceTag: '~$10',
     priceNumeric: 10,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Cozy', 'Booth Seating'],
     topics: ['Silent Study', 'Reading', 'Coffee Tasting'],
     description:
       'Midtown favorite featuring a cozy back library lounge, power strips along the banquettes, reliable WiFi, and soft ambient chatter.',
@@ -779,6 +791,7 @@ export const INITIAL_PLACES: PlaceItem[] = [
     priceTag: '~$9',
     priceNumeric: 9,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Quiet', 'Pet Friendly'],
     topics: ['Silent Study', 'Coffee Tasting', 'Book Club'],
     description:
       'Welcoming Brooklyn remote-work cafe with long timber tables, power outlets at every seat, fast fiber WiFi, and calm acoustics.',
@@ -802,6 +815,7 @@ export const INITIAL_PLACES: PlaceItem[] = [
     priceTag: '~$8',
     priceNumeric: 8,
     accessible: true,
+    tags: ['Wheelchair Accessible', 'Indoor', 'Quiet'],
     topics: ['Silent Study', 'Coffee Tasting', 'Reading'],
     description:
       'Quiet neighborhood roastery with under-counter power plugs, dependable WiFi, and a light daytime study buzz.',

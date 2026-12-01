@@ -418,7 +418,7 @@ export function PreferencesModal({
           {/* Accessibility Radio Buttons */}
           <fieldset className="space-y-2">
             <legend className="text-[13.5px] font-bold text-[#131515]">
-              Accessibility
+              Wheelchair Accessible Only
             </legend>
             <div className="grid grid-cols-2 gap-2.5">
               <label

@@ -115,7 +115,7 @@ export function EventDetailScreen({
           </p>
         </section>
 
-        {/* Event Tags (e.g., Accessible, 18+) */}
+        {/* Event Tags (e.g., Wheelchair Accessible, Cozy) */}
         {event.tags.length > 0 && (
           <section className="space-y-2">
             <h2 className="text-[13px] font-bold text-[#2B2C28]/75">Event Tags</h2>

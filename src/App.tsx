@@ -184,6 +184,14 @@ export default function App() {
     []
   );
 
+  const handleGoHome = useCallback(() => {
+    setShowFilterPanel(false);
+    setShowPreferencesModal(false);
+    setShowVoiceOverlay(false);
+    setRsvpCelebrationEventId(null);
+    setRoute({ name: 'home' });
+  }, []);
+
   const selectedEvent =
     route.name === 'event-detail'
       ? events.find((e) => e.id === route.eventId)
@@ -209,7 +217,7 @@ export default function App() {
     <PhoneFrame isDarkOverlay={showVoiceOverlay}>
       {/* Consistent Top Header across every screen */}
       <AppHeader
-        onLogoClick={() => setRoute({ name: 'home' })}
+        onLogoClick={handleGoHome}
         onProfileClick={() =>
           setRoute((prev) =>
             prev.name === 'profile' ? { name: 'home' } : { name: 'profile' }

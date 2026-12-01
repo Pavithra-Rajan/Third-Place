@@ -105,7 +105,7 @@ export function HomeScreen({
           </div>
         ) : (
           <div
-            className="flex gap-3 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4"
+            className="flex gap-3 overflow-x-auto no-scrollbar pt-1 pb-3 -mx-4 px-4"
             data-testid="upcoming-list"
           >
             {upcomingEvents.map((event) => (
@@ -113,7 +113,7 @@ export function HomeScreen({
                 key={event.id}
                 type="button"
                 onClick={() => onSelectEvent(event.id)}
-                className="w-[228px] shrink-0 text-left rounded-xl border border-[#2B2C28]/15 bg-[#FFFAFB] p-2.5 shadow-[0_1px_3px_rgba(19,21,21,0.06)] hover:border-[#339989] transition-colors focus-visible:outline-2 focus-visible:outline-[#339989]"
+                className="w-[228px] shrink-0 text-left rounded-xl border border-[#2B2C28]/15 bg-[#FFFAFB] p-2.5 shadow-[0_3px_10px_rgba(19,21,21,0.10),0_1px_3px_rgba(19,21,21,0.06)] hover:shadow-[0_6px_16px_rgba(19,21,21,0.14),0_2px_4px_rgba(51,153,137,0.12)] hover:border-[#339989] cursor-pointer transition-all focus-visible:outline-2 focus-visible:outline-[#339989]"
               >
                 <ImagePlaceholder className="w-full h-[92px] rounded-lg mb-2.5" label={event.imageLabel} />
                 <div className="flex items-start justify-between gap-2">
@@ -167,7 +167,7 @@ export function HomeScreen({
                 key={event.id}
                 type="button"
                 onClick={() => onSelectEvent(event.id)}
-                className="w-full text-left flex items-center gap-3 rounded-xl border border-[#2B2C28]/15 bg-[#FFFAFB] p-2.5 hover:border-[#339989] transition-colors"
+                className="w-full text-left flex items-center gap-3 rounded-xl border border-[#2B2C28]/15 bg-[#FFFAFB] p-2.5 shadow-[0_3px_10px_rgba(19,21,21,0.10),0_1px_3px_rgba(19,21,21,0.06)] hover:shadow-[0_6px_16px_rgba(19,21,21,0.14),0_2px_4px_rgba(51,153,137,0.12)] hover:border-[#339989] cursor-pointer transition-all focus-visible:outline-2 focus-visible:outline-[#339989]"
               >
                 <ImagePlaceholder className="w-16 h-16 rounded-lg shrink-0" compact />
                 <div className="flex-1 min-w-0">
@@ -258,7 +258,7 @@ export function HomeScreen({
                 onClick={() =>
                   item.kind === 'event' ? onSelectEvent(item.id) : onSelectPlace(item.id)
                 }
-                className="w-full text-left flex items-center gap-3 rounded-xl border border-[#2B2C28]/15 bg-[#FFFAFB] p-2.5 shadow-[0_1px_2px_rgba(19,21,21,0.04)] hover:border-[#339989] transition-colors"
+                className="w-full text-left flex items-center gap-3 rounded-xl border border-[#2B2C28]/15 bg-[#FFFAFB] p-2.5 shadow-[0_3px_10px_rgba(19,21,21,0.10),0_1px_3px_rgba(19,21,21,0.06)] hover:shadow-[0_6px_16px_rgba(19,21,21,0.14),0_2px_4px_rgba(51,153,137,0.12)] hover:border-[#339989] cursor-pointer transition-all focus-visible:outline-2 focus-visible:outline-[#339989]"
               >
                 <ImagePlaceholder className="w-[72px] h-[72px] rounded-lg shrink-0" compact />
                 <div className="flex-1 min-w-0">

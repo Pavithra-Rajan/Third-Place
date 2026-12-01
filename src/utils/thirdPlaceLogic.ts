@@ -59,6 +59,7 @@ export function filterAndSortPlaces(
       place.wifiInfo,
       place.seatingType,
       place.description,
+      place.tags.join(' '),
       place.topics.join(' '),
       place.laptopFriendly ? 'wfh laptop friendly cafe study spot' : 'cafe',
     ]
@@ -414,7 +415,7 @@ export function buildNewEvent(input: CreateEventInput, id: string): EventItem {
     description:
       input.description.trim() ||
       'Community gathering created on Third Place. Everyone is welcome to join.',
-    tags: ['Accessible', 'Community'],
+    tags: ['Wheelchair Accessible', 'Community'],
     accessible: true,
     topics: ['Community'],
     imageLabel: input.imageLabel || 'Uploaded Cover',

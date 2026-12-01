@@ -72,7 +72,7 @@ export function ProfileScreen({
               : 'All topics'}
           </p>
           <p>
-            <strong>Accessible Only:</strong> {preferences.accessibleOnly ? 'Yes' : 'No'}
+            <strong>Wheelchair Accessible Only:</strong> {preferences.accessibleOnly ? 'Yes' : 'No'}
           </p>
           <p className="tabular-nums">
             <strong>Distance:</strong>{' '}
@@ -97,7 +97,7 @@ export function ProfileScreen({
                 key={event.id}
                 type="button"
                 onClick={() => onSelectEvent(event.id)}
-                className="w-full text-left px-3.5 py-2.5 rounded-xl border border-[#2B2C28]/15 bg-[#FFFAFB] hover:border-[#339989] flex items-center justify-between gap-2"
+                className="w-full text-left px-3.5 py-2.5 rounded-xl border border-[#2B2C28]/15 bg-[#FFFAFB] shadow-[0_3px_10px_rgba(19,21,21,0.10),0_1px_3px_rgba(19,21,21,0.06)] hover:shadow-[0_6px_16px_rgba(19,21,21,0.14),0_2px_4px_rgba(51,153,137,0.12)] hover:border-[#339989] cursor-pointer transition-all flex items-center justify-between gap-2 focus-visible:outline-2 focus-visible:outline-[#339989]"
               >
                 <div className="min-w-0">
                   <p className="text-[13.5px] font-semibold text-[#131515] truncate">
@@ -131,7 +131,7 @@ export function ProfileScreen({
                 key={event.id}
                 type="button"
                 onClick={() => onSelectEvent(event.id)}
-                className="w-full text-left px-3.5 py-2.5 rounded-xl border border-[#2B2C28]/15 bg-[#FFFAFB] hover:border-[#339989] flex items-center justify-between gap-2"
+                className="w-full text-left px-3.5 py-2.5 rounded-xl border border-[#2B2C28]/15 bg-[#FFFAFB] shadow-[0_3px_10px_rgba(19,21,21,0.10),0_1px_3px_rgba(19,21,21,0.06)] hover:shadow-[0_6px_16px_rgba(19,21,21,0.14),0_2px_4px_rgba(51,153,137,0.12)] hover:border-[#339989] cursor-pointer transition-all flex items-center justify-between gap-2 focus-visible:outline-2 focus-visible:outline-[#339989]"
               >
                 <div className="min-w-0">
                   <p className="text-[13.5px] font-semibold text-[#131515] truncate">

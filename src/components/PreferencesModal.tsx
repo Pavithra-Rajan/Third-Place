@@ -4,14 +4,17 @@ import { INTEREST_SUGGESTIONS } from '../data/mockData';
 import type { UserPreferences } from '../types/thirdPlace';
 import {
   COST_SLIDER_STOPS,
+  DISTANCE_SLIDER_MAX_MILES,
   DISTANCE_SLIDER_MIN_MILES,
   DISTANCE_SLIDER_OVER_10_VALUE,
   formatCostPreference,
   formatDistancePreference,
   getNearestCostSliderIndex,
   isCostSliderStop,
+  isDistanceSliderValue,
   milesToDistanceSliderValue,
   parseCustomCostInput,
+  parseCustomDistanceInput,
   resolveDistanceSliderChange,
   sanitizeCustomCostDigits,
 } from '../utils/thirdPlaceLogic';
@@ -31,6 +34,15 @@ export function PreferencesModal({
   const [interestInput, setInterestInput] = useState('');
   const [showDropdown, setShowDropdown] = useState(false);
   const [showTooltip, setShowTooltip] = useState(false);
+  const [useCustomDistance, setUseCustomDistance] = useState(
+    () => !isDistanceSliderValue(currentPreferences.maxDistanceMiles)
+  );
+  const [customDistanceText, setCustomDistanceText] = useState(
+    currentPreferences.maxDistanceMiles !== null
+      ? String(Math.round(currentPreferences.maxDistanceMiles))
+      : ''
+  );
+  const [distanceError, setDistanceError] = useState<string | null>(null);
   const [useCustomCost, setUseCustomCost] = useState(
     () => !isCostSliderStop(currentPreferences.maxCostDollars)
   );
@@ -90,6 +102,66 @@ export function PreferencesModal({
     }));
   };
 
+  const handleDistanceSliderChange = (rawVal: number) => {
+    const nextMiles = resolveDistanceSliderChange(rawVal, draft.maxDistanceMiles);
+    setDraft((prev) => ({
+      ...prev,
+      maxDistanceMiles: nextMiles,
+    }));
+    setCustomDistanceText(nextMiles !== null ? String(nextMiles) : '');
+    setDistanceError(null);
+  };
+
+  const handleToggleCustomDistance = (checked: boolean) => {
+    setUseCustomDistance(checked);
+    setDistanceError(null);
+    if (checked) {
+      setCustomDistanceText(
+        draft.maxDistanceMiles !== null
+          ? String(Math.round(draft.maxDistanceMiles))
+          : ''
+      );
+    } else {
+      const nextMiles =
+        draft.maxDistanceMiles === null ||
+        draft.maxDistanceMiles > DISTANCE_SLIDER_MAX_MILES
+          ? null
+          : Math.max(DISTANCE_SLIDER_MIN_MILES, Math.round(draft.maxDistanceMiles));
+      setDraft((prev) => ({ ...prev, maxDistanceMiles: nextMiles }));
+      setCustomDistanceText(nextMiles !== null ? String(nextMiles) : '');
+    }
+  };
+
+  const handleCustomDistanceChange = (raw: string) => {
+    const digitsOnly = sanitizeCustomCostDigits(raw);
+    setCustomDistanceText(digitsOnly);
+    if (!digitsOnly) {
+      setDistanceError(null);
+      return;
+    }
+    const parsed = parseCustomDistanceInput(digitsOnly);
+    if (parsed.valid && parsed.value !== null) {
+      setDraft((prev) => ({ ...prev, maxDistanceMiles: parsed.value! }));
+      setDistanceError(null);
+    } else {
+      setDistanceError(parsed.error ?? 'Enter a valid distance in miles.');
+    }
+  };
+
+  const handleCustomDistanceBlur = () => {
+    if (!customDistanceText.trim()) {
+      return;
+    }
+    const parsed = parseCustomDistanceInput(customDistanceText);
+    if (parsed.valid && parsed.value !== null) {
+      setDraft((prev) => ({ ...prev, maxDistanceMiles: parsed.value! }));
+      setCustomDistanceText(String(parsed.value));
+      setDistanceError(null);
+    } else {
+      setDistanceError(parsed.error ?? 'Enter a valid distance in miles.');
+    }
+  };
+
   const handleCostSliderChange = (value: number) => {
     setDraft((prev) => ({ ...prev, maxCostDollars: value }));
     setCustomCostText(String(value));
@@ -140,16 +212,37 @@ export function PreferencesModal({
   };
 
   const handleSave = () => {
-    if (useCustomCost) {
-      const parsed = parseCustomCostInput(customCostText);
-      if (!parsed.valid || parsed.value === null) {
-        setCostError(parsed.error ?? 'Enter a valid dollar amount.');
-        return;
+    let nextMaxDistanceMiles = draft.maxDistanceMiles;
+    let nextMaxCostDollars = draft.maxCostDollars;
+    let hasError = false;
+
+    if (useCustomDistance) {
+      const parsedDistance = parseCustomDistanceInput(customDistanceText);
+      if (!parsedDistance.valid || parsedDistance.value === null) {
+        setDistanceError(parsedDistance.error ?? 'Enter a valid distance in miles.');
+        hasError = true;
+      } else {
+        nextMaxDistanceMiles = parsedDistance.value;
       }
-      onSave({ ...draft, maxCostDollars: parsed.value });
-      return;
     }
-    onSave(draft);
+
+    if (useCustomCost) {
+      const parsedCost = parseCustomCostInput(customCostText);
+      if (!parsedCost.valid || parsedCost.value === null) {
+        setCostError(parsedCost.error ?? 'Enter a valid dollar amount.');
+        hasError = true;
+      } else {
+        nextMaxCostDollars = parsedCost.value;
+      }
+    }
+
+    if (hasError) return;
+
+    onSave({
+      ...draft,
+      maxDistanceMiles: nextMaxDistanceMiles,
+      maxCostDollars: nextMaxCostDollars,
+    });
   };
 
   const distanceSliderValue = milesToDistanceSliderValue(draft.maxDistanceMiles);
@@ -370,11 +463,15 @@ export function PreferencesModal({
             </div>
           </fieldset>
 
-          {/* Distance Slider (1 to 10 mi, plus > 10 mi) */}
+          {/* Distance Slider (1 to 10 mi, plus > 10 mi) or Custom Distance Text Box */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <label
-                htmlFor="preferences-distance-slider"
+                htmlFor={
+                  useCustomDistance
+                    ? 'preferences-distance-custom'
+                    : 'preferences-distance-slider'
+                }
                 className="text-[13.5px] font-bold text-[#131515]"
               >
                 Distance
@@ -383,64 +480,118 @@ export function PreferencesModal({
                 data-testid="distance-value-label"
                 className="text-[13px] font-bold text-[#339989] tabular-nums"
               >
-                {formatDistancePreference(draft.maxDistanceMiles)}
+                {useCustomDistance && !customDistanceText.trim()
+                  ? '—'
+                  : formatDistancePreference(draft.maxDistanceMiles)}
               </span>
             </div>
-            <input
-              id="preferences-distance-slider"
-              type="range"
-              min={DISTANCE_SLIDER_MIN_MILES}
-              max={DISTANCE_SLIDER_OVER_10_VALUE}
-              step={1}
-              value={distanceSliderValue}
-              aria-valuetext={formatDistancePreference(draft.maxDistanceMiles)}
-              onChange={(e) => {
-                const rawVal = Number(e.target.value);
-                setDraft((prev) => ({
-                  ...prev,
-                  maxDistanceMiles: resolveDistanceSliderChange(
-                    rawVal,
-                    prev.maxDistanceMiles
-                  ),
-                }));
-              }}
-              className="w-full tp-slider"
-            />
-            {/* Tick labels positioned at the exact thumb center for 1 (0%), 5 (4/12), 10 (9/12), and >10 (100%) */}
-            <div className="relative h-4 text-[11px] text-[#2B2C28]/60 tabular-nums select-none">
-              <span
-                data-testid="distance-tick-1"
-                className={`absolute left-0 ${
-                  draft.maxDistanceMiles === 1 ? 'font-bold text-[#339989]' : ''
-                }`}
-              >
-                1 mi
+
+            <label
+              htmlFor="preferences-distance-custom-toggle"
+              className="inline-flex items-center gap-2 cursor-pointer select-none"
+            >
+              <input
+                id="preferences-distance-custom-toggle"
+                type="checkbox"
+                checked={useCustomDistance}
+                onChange={(e) => handleToggleCustomDistance(e.target.checked)}
+                className="w-3.5 h-3.5 rounded accent-[#339989] cursor-pointer"
+              />
+              <span className="text-[12px] font-medium text-[#2B2C28]/80">
+                Set custom distance
               </span>
-              <span
-                data-testid="distance-tick-5"
-                className={`absolute left-[calc(11px+(100%-22px)*0.333333)] -translate-x-1/2 ${
-                  draft.maxDistanceMiles === 5 ? 'font-bold text-[#339989]' : ''
-                }`}
-              >
-                5 mi
-              </span>
-              <span
-                data-testid="distance-tick-10"
-                className={`absolute left-[calc(11px+(100%-22px)*0.75)] -translate-x-1/2 ${
-                  draft.maxDistanceMiles === 10 ? 'font-bold text-[#339989]' : ''
-                }`}
-              >
-                10 mi
-              </span>
-              <span
-                data-testid="distance-tick-over10"
-                className={`absolute right-0 ${
-                  isOverTenMiles ? 'font-bold text-[#339989]' : ''
-                }`}
-              >
-                &gt; 10 mi
-              </span>
-            </div>
+            </label>
+
+            {!useCustomDistance ? (
+              <>
+                <input
+                  id="preferences-distance-slider"
+                  type="range"
+                  min={DISTANCE_SLIDER_MIN_MILES}
+                  max={DISTANCE_SLIDER_OVER_10_VALUE}
+                  step={1}
+                  value={distanceSliderValue}
+                  aria-valuetext={formatDistancePreference(draft.maxDistanceMiles)}
+                  onChange={(e) => handleDistanceSliderChange(Number(e.target.value))}
+                  className="w-full tp-slider"
+                />
+                {/* Tick labels positioned at the exact thumb center for 1 (0%), 5 (4/12), 10 (9/12), and >10 (100%) */}
+                <div className="relative h-4 text-[11px] text-[#2B2C28]/60 tabular-nums select-none">
+                  <span
+                    data-testid="distance-tick-1"
+                    className={`absolute left-0 ${
+                      draft.maxDistanceMiles === 1 ? 'font-bold text-[#339989]' : ''
+                    }`}
+                  >
+                    1 mi
+                  </span>
+                  <span
+                    data-testid="distance-tick-5"
+                    className={`absolute left-[calc(11px+(100%-22px)*0.333333)] -translate-x-1/2 ${
+                      draft.maxDistanceMiles === 5 ? 'font-bold text-[#339989]' : ''
+                    }`}
+                  >
+                    5 mi
+                  </span>
+                  <span
+                    data-testid="distance-tick-10"
+                    className={`absolute left-[calc(11px+(100%-22px)*0.75)] -translate-x-1/2 ${
+                      draft.maxDistanceMiles === 10 ? 'font-bold text-[#339989]' : ''
+                    }`}
+                  >
+                    10 mi
+                  </span>
+                  <span
+                    data-testid="distance-tick-over10"
+                    className={`absolute right-0 ${
+                      isOverTenMiles ? 'font-bold text-[#339989]' : ''
+                    }`}
+                  >
+                    &gt; 10 mi
+                  </span>
+                </div>
+              </>
+            ) : (
+              <div className="space-y-1.5">
+                <div className="relative">
+                  <input
+                    id="preferences-distance-custom"
+                    type="text"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
+                    value={customDistanceText}
+                    onChange={(e) => handleCustomDistanceChange(e.target.value)}
+                    onBlur={handleCustomDistanceBlur}
+                    placeholder="Enter miles"
+                    aria-label="Custom distance in miles"
+                    aria-invalid={Boolean(distanceError)}
+                    aria-describedby={
+                      distanceError ? 'preferences-distance-error' : undefined
+                    }
+                    className={`w-full min-h-[42px] pl-3 pr-10 rounded-xl border bg-[#FFFAFB] text-[13.5px] font-semibold text-[#131515] tabular-nums placeholder:font-normal placeholder:text-[#2B2C28]/45 focus:outline-none ${
+                      distanceError
+                        ? 'border-red-600 focus:border-red-600'
+                        : 'border-[#2B2C28]/25 focus:border-[#339989]'
+                    }`}
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[13px] font-semibold text-[#2B2C28]/65 pointer-events-none"
+                  >
+                    mi
+                  </span>
+                </div>
+                {distanceError && (
+                  <p
+                    id="preferences-distance-error"
+                    role="alert"
+                    className="text-[12px] text-red-600 font-medium"
+                  >
+                    {distanceError}
+                  </p>
+                )}
+              </div>
+            )}
           </div>
 
           {/* Cost Slider ($0, $10, $30, $50) or Custom Amount Text Box */}

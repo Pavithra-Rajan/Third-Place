@@ -19,8 +19,10 @@ import {
   getRecommendedItems,
   inferPreferredResultTab,
   isCostSliderStop,
+  isDistanceSliderValue,
   milesToDistanceSliderValue,
   parseCustomCostInput,
+  parseCustomDistanceInput,
   removeFilterChip,
   resolveDistanceSliderChange,
   sanitizeCustomCostDigits,
@@ -207,6 +209,20 @@ test('distance and cost formatting and custom cost parsing handle edge cases', (
   assert.equal(resolveDistanceSliderChange(11, 10), null);
   assert.equal(resolveDistanceSliderChange(12, null), 10);
   assert.equal(resolveDistanceSliderChange(7, null), 7);
+
+  assert.equal(isDistanceSliderValue(1), true);
+  assert.equal(isDistanceSliderValue(10), true);
+  assert.equal(isDistanceSliderValue(null), true);
+  assert.equal(isDistanceSliderValue(15), false);
+  assert.equal(isDistanceSliderValue(0), false);
+
+  assert.deepEqual(parseCustomDistanceInput('15'), { valid: true, value: 15 });
+  assert.deepEqual(parseCustomDistanceInput('1'), { valid: true, value: 1 });
+  assert.equal(parseCustomDistanceInput('0').valid, false);
+  assert.equal(parseCustomDistanceInput('-5').valid, false);
+  assert.equal(parseCustomDistanceInput('abc').valid, false);
+  assert.equal(parseCustomDistanceInput('').valid, false);
+  assert.equal(parseCustomDistanceInput('1500').valid, false);
 });
 
 test('validateCreateEventForm enforces required fields and valid options', () => {

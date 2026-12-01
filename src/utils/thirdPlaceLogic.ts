@@ -491,8 +491,36 @@ export function isCostSliderStop(dollars: number): boolean {
   return (COST_SLIDER_STOPS as readonly number[]).includes(dollars);
 }
 
+export function isDistanceSliderValue(maxDistanceMiles: number | null): boolean {
+  if (maxDistanceMiles === null) return true;
+  return (
+    Number.isInteger(maxDistanceMiles) &&
+    maxDistanceMiles >= DISTANCE_SLIDER_MIN_MILES &&
+    maxDistanceMiles <= DISTANCE_SLIDER_MAX_MILES
+  );
+}
+
 export function sanitizeCustomCostDigits(raw: string): string {
   return raw.replace(/\D/g, '');
+}
+
+export function parseCustomDistanceInput(raw: string): {
+  valid: boolean;
+  value: number | null;
+  error?: string;
+} {
+  const trimmed = raw.trim();
+  if (!trimmed) {
+    return { valid: false, value: null, error: 'Enter a distance in miles (1 or more).' };
+  }
+  if (!/^\d+$/.test(trimmed)) {
+    return { valid: false, value: null, error: 'Enter a whole number of miles (e.g. 15).' };
+  }
+  const parsed = Number(trimmed);
+  if (!Number.isFinite(parsed) || parsed < 1 || parsed > 1000) {
+    return { valid: false, value: null, error: 'Enter a distance between 1 and 1,000 miles.' };
+  }
+  return { valid: true, value: parsed };
 }
 
 export function parseCustomCostInput(raw: string): {
